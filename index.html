@@ -16,7 +16,12 @@
     <script src="shared/site-header.js" defer></script>
 </head>
 
-<body>
+<body class="home">
+    <script>
+        // Set before anything is drawn, so the sections do not flash up; see initIntro().
+        const playIntro = !location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.body.classList.toggle('is-intro', playIntro);
+    </script>
     <header aria-label="Seitennavigation">
         <div class="container nav">
             <a class="brand" href="./" aria-label="Zur Startseite">
@@ -61,9 +66,14 @@
 
   
 
+        <section class="showcase" id="showcase" aria-label="Highlights" data-i18n-aria-label="pages.home.timeline.highlights" hidden>
+            <div class="showcase__stage"></div>
+            <div class="showcase__strip"></div>
+        </section>
+
         <section class="knowledge-graph-section">
             <div class="knowledge-stage-shell">
-                <div class="knowledge-stage" id="knowledgeStage" tabindex="0">
+                <div class="knowledge-stage is-overview" id="knowledgeStage" tabindex="0" role="region" aria-label="Wissenskarte" aria-describedby="knowledgeHint" data-i18n-aria-label="pages.home.mapLabel">
                     <div class="knowledge-pan" id="knowledgePan">
                         <svg id="knowledgeSvg" viewBox="0 0 2400 1300" preserveAspectRatio="none" aria-hidden="true"></svg>
                         <div id="knowledgeClusters"></div>
@@ -75,30 +85,12 @@
                             <div class="suggestions" id="repoSuggestions"></div>
                         </div>
                     </div>
+                    <p class="knowledge-hint" id="knowledgeHint" data-i18n="pages.home.mapHint">Klicken, um die Karte zu zoomen und zu verschieben</p>
+                    <button type="button" class="knowledge-done" id="knowledgeDone" data-i18n="pages.home.mapDone">Fertig (Esc)</button>
                     <div class="knowledge-zoom-tools" aria-label="Graph-Navigation" data-i18n-aria-label="pages.home.graphNavigation">
                         <button type="button" id="graphZoomOut" aria-label="Rauszoomen" data-i18n-aria-label="pages.home.zoomOut">-</button>
                         <button type="button" id="graphReset" aria-label="Ansicht zurücksetzen" data-i18n-aria-label="pages.home.resetView">1:1</button>
                         <button type="button" id="graphZoomIn" aria-label="Reinzoomen" data-i18n-aria-label="pages.home.zoomIn">+</button>
-                    </div>
-                    <button type="button" class="knowledge-filter-toggle" id="knowledgeFilterToggle" aria-expanded="false" aria-controls="knowledgeFilterPanel" aria-label="Filter öffnen" data-i18n="pages.home.filter" data-i18n-aria-label="pages.home.openFilters">Filter</button>
-                    <div class="knowledge-filter-panel" id="knowledgeFilterPanel" aria-label="Wissensgraph filtern" data-i18n-aria-label="pages.home.filterGraph">
-                        <div class="knowledge-filter-title" data-i18n="pages.home.filter">Filter</div>
-                        <div class="knowledge-filter-chips" id="knowledgeFilterChips">
-                            <button type="button" data-filter="studium" data-i18n="pages.home.study">Studium</button>
-                            <button type="button" data-filter="guide" data-i18n="pages.home.guide">Guide</button>
-                            <button type="button" data-filter="projekt" data-i18n="pages.home.project">Projekt</button>
-                            <button type="button" data-filter="referenz" data-i18n="pages.home.reference">Referenz</button>
-                            <button type="button" data-filter="tool" data-i18n="pages.home.tool">Tool</button>
-                            <button type="button" data-filter="algodat" data-i18n="pages.home.algodat">AlgoDat</button>
-                            <button type="button" data-filter="automatentheorie" data-i18n="pages.home.automataTheory">Automatentheorie</button>
-                            <button type="button" data-filter="informatikgeschichte" data-i18n="pages.home.computerHistory">Informatikgeschichte</button>
-                            <button type="button" data-filter="arbeitsblatt" data-i18n="pages.home.worksheet">Digitales Arbeitsblatt</button>
-                        </div>
-                        <label class="knowledge-tag-search">
-                            <span data-i18n="pages.home.keyword">Schlagwort</span>
-                            <input id="knowledgeTagSearch" type="search" placeholder="z. B. Studium, Referenz ..." data-i18n-placeholder="pages.home.keywordPlaceholder" />
-                        </label>
-                        <button type="button" class="knowledge-filter-reset" id="knowledgeFilterReset" data-i18n="common.buttons.clearFilters">Filter löschen</button>
                     </div>
                 </div>
             </div>
@@ -161,163 +153,174 @@
         <div class="slider-dots" id="catDots"></div>
     </section>
 
-    <section class="timeline">
-            <article class="timeline-item right">
-                <div class="timeline-media">
-                    <div class="avatar-border">
-                        <img src="media/projekte/tafelbild-rom-und-china-history.png" alt="Digitales Tafelbild Rom und China mit interaktivem Globus" loading="lazy" decoding="async">
+    <section class="stories" id="stories" aria-labelledby="storiesHeading">
+            <h2 class="stories__heading" id="storiesHeading" data-i18n="pages.home.timeline.heading">Zeitleiste</h2>
+            <div class="stories__track">
+                <div class="stories__view">
+                    <div class="stories__list">
+                        <svg class="stories__thread" aria-hidden="true"></svg>
+                        <!-- Neuer Eintrag: einen <article class="story">-Block kopieren und oben einfügen (neueste zuerst).
+                             Mit data-highlight="Nummer" erscheint er zusätzlich oben in der Highlight-Bühne.
+                             Texte für data-i18n stehen in shared/lang/<sprache>/pages.json; ohne data-i18n gilt der Text von hier. -->
+                        <article class="story" data-highlight="1">
+                            <img class="story__image" src="media/projekte/chronoglobe.webp" alt="ChronoGlobe: Globus mit Reichen der Antike und Zeitleiste" loading="lazy" decoding="async">
+                            <div class="story__text">
+                                <h3>ChronoGlobe</h3>
+                                <p class="story__date">2026</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.chronoGlobe.description">Ein interaktiver Globus mit Zeitleiste für den Geschichtsunterricht, hervorgegangen aus dem digitalen Tafelbild „Rom und China“. Reiche, Handelswege und Völkerwanderung lassen sich frei erkunden, als Tafelbild zeigen oder in einer Live-Session mit der ganzen Klasse erleben.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://datenflix007.github.io/ChronoGlobe/" target="_blank" rel="noopener noreferrer" data-i18n="common.links.open">Projekt öffnen</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="story" data-highlight="4">
+                            <img class="story__image" src="media/projekte/desktopsim-history.png" alt="DesktopSim mit Auswahl verschiedener Betriebssysteme" loading="lazy" decoding="async">
+                            <div class="story__text">
+                                <h3>DesktopSim</h3>
+                                <p class="story__date">2026</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.desktopSim.description">Eine interaktive Desktop- und Betriebssystem-Simulation mit Terminal, Editor, IDE, Git-Lernumgebung, SQL-Studio, Programmierübungen und Diagrammwerkstatt.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://datenflix007.github.io/DesktopSim/" target="_blank" rel="noopener noreferrer" data-i18n="common.links.open">Projekt öffnen</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="story">
+                            <img class="story__image" src="https://raw.githubusercontent.com/Datenflix007/UBHeidelbergAuthorTracker/main/image/README/1784999419311.png" alt="UB Heidelberg Author Tracker" loading="lazy" decoding="async">
+                            <div class="story__text">
+                                <h3>UB Heidelberg Author Tracker</h3>
+                                <p class="story__date">25.07.2026</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.ubHeidelberg.description">Ein lokales Forschungswerkzeug zum Erstellen von Autorenindizes historischer Zeitschriften. Der Collector ruft Metadaten von UB Heidelberg/DWork und ThULB/journals@UrMEL ab, aggregiert Beiträge nach Autorinnen und Autoren und erstellt daraus strukturierte JSON-/ZIP-Ausgaben.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://github.com/Datenflix007/UBHeidelbergAuthorTracker" target="_blank" rel="noopener noreferrer" data-i18n="common.links.github">Auf GitHub ansehen</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="story" data-highlight="5">
+                            <img class="story__image" src="https://raw.githubusercontent.com/Datenflix007/NARA-Trace/main/image/README/1784997630941.png" alt="NARA-Trace Suchoberfläche" loading="lazy" decoding="async">
+                            <div class="story__text">
+                                <h3>NARA-Trace</h3>
+                                <p class="story__date">25.07.2026</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.naraTrace.description">Ein lokales, inoffizielles Forschungswerkzeug für quellennahe Personensuche im National Archives Catalog der U.S. National Archives and Records Administration. Die Anwendung unterstützt die Suche nach digitalisierten Beständen, Suchverläufen und Detailansichten mit Originalseite und Transkript.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://github.com/Datenflix007/NARA-Trace" target="_blank" rel="noopener noreferrer" data-i18n="common.links.github">Auf GitHub ansehen</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="story" data-highlight="3">
+                            <img class="story__image" src="media/projekte/datastructureLab.png" alt="DatastructureLab mit visualisierter Datenstruktur" loading="lazy" decoding="async">
+                            <div class="story__text">
+                                <h3>DatastructureLab</h3>
+                                <p class="story__date">2026</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.datastructureLab.description">Interaktives Labor zum Erstellen, Visualisieren und Ausprobieren zentraler Datenstrukturen und ihrer Operationen.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://datenflix007.github.io/tools/AlgoDatCourse/DatastructureLab.html" target="_blank" rel="noopener noreferrer" data-i18n="common.links.open">Projekt öffnen</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="story">
+                            <img class="story__image" src="media/projekte/jenaTramBoard.png" alt="JenaTramBoard Abfahrtstafel" loading="lazy" decoding="async">
+                            <div class="story__text">
+                                <h3>JenaTramBoard</h3>
+                                <p class="story__date">2026</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.jenaTramBoard.description">Kleines Bastelprojekt: ein kompakter Abfahrtsmonitor für Jenaer Straßenbahnen mit lokaler Web-UI, Desktop-Fenster und Einstellungen für Haltestelle, Linienfilter, Darstellung und Zusatzdisplays.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://github.com/Datenflix007/JenaTramBoard" target="_blank" rel="noopener noreferrer" data-i18n="common.links.github">Auf GitHub ansehen</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="story" data-highlight="2">
+                            <img class="story__image" src="media/projekte/iug.png" alt="Wissenschaftliches Plakat" loading="lazy" decoding="async">
+                            <div class="story__text">
+                                <h3>Wissenschaftliches Plakat: Wenn Zeit Leben rettet.</h3>
+                                <p class="story__date">07.06.2026</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.poster.description">Im Rahmen des Studiums wurde das Modul „Informatik und Gesellschaft“ belegt, in dem ein wissenschaftliches Plakat erstellt wurde. Das Plakat und weiterführende Texte finden Sie im Artikel.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://datenflix007.github.io/guides/WennZeitÜberLebenEntscheidet/" target="_blank" rel="noopener noreferrer" data-i18n="common.links.readArticle">Artikel lesen</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="story">
+                            <img class="story__image" src="media/projekte/fheap.png" alt="Fibonacci Heap Visualisierung" loading="lazy" decoding="async">
+                            <div class="story__text">
+                                <h3>AlgoDat-Kurs</h3>
+                                <p class="story__date">Wintersemester 2025/2026</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.algodat.description">Ein interaktiver Selbstlernkurs zu den Grundlagen der Algorithmen und Datenstrukturen – von Sortierverfahren über Graphentheorie bis hin zu komplexen Heap-Strukturen wie dem Fibonacci-Heap. Alle Konzepte werden mit Visualisierungen, Pseudocode und konkreten Beispielen aufbereitet. Der Kurs richtet sich an Studierende, die die Vorlesungsinhalte vertiefen oder eigenständig einsteigen möchten.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://datenflix007.github.io/tools/AlgoDatCourse/" target="_blank" rel="noopener noreferrer" data-i18n="common.links.course">Zum Kurs</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="story">
+                            <img class="story__image" src="media/projekte/bkg.png" alt="Basic Knowledge Graph" loading="lazy" decoding="async">
+                            <div class="story__text">
+                                <h3>Basic Knowledge Graph</h3>
+                                <p class="story__date">25.04.2026</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.basicKnowledgeGraph.description">Ein Repository rund um den Aufbau eines einfachen Knowledge Graphs.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://github.com/Datenflix007/Basic-Knowledge-Graph" target="_blank" rel="noopener noreferrer" data-i18n="common.links.github">Auf GitHub ansehen</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="story">
+                            <img class="story__image" src="https://datenflix007.github.io/digital-worksheets/Jena_HistoricalJobs/img/icon.png" alt="Icon Naturerlebniszentrum" loading="lazy" decoding="async">
+                            <div class="story__text">
+                                <h3>Digitales Arbeitsblatt: Der Jenaer Wald und wir</h3>
+                                <p class="story__date">20.04.2026</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.jenaForest.description">Ein interaktives digitales Arbeitsblatt für einen Workshop zur Geschichte des Jenaer Waldes. Schülerinnen und Schüler erkunden historische Forstberufe, recherchieren eigenständig und sammeln ihre Beobachtungen auf einem integrierten Notizblatt.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://datenflix007.github.io/digital-worksheets/Jena_HistoricalJobs/" target="_blank" rel="noopener noreferrer" data-i18n="common.links.worksheet">Zum Arbeitsblatt</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="story">
+                            <img class="story__image" src="https://www.drwindows.de/news/wp-content/uploads/2020/04/mysql.workbench_pgb.png" alt="MySQL Workbench" loading="lazy" decoding="async">
+                            <div class="story__text">
+                                <h3>MySQL-Trainee-Ground</h3>
+                                <p class="story__date">17.01.2026</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.mysqlTrainee.description">Via Docker wird hier die MySQL- und phpMyAdmin-Umgebung bereitgestellt, um SQL-Kenntnisse zu erlernen und zu vertiefen. Verschiedene Übungsaufgaben erleichtern das Arbeiten mit Datenbanken.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://github.com/Datenflix007/MySQL_TraineeGround" target="_blank" rel="noopener noreferrer" data-i18n="common.links.github">Auf GitHub ansehen</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="story">
+                            <img class="story__image" src="https://github.com/Datenflix007/jenaCraftImages/raw/main/images/header.jpg" alt="JenaCraft" loading="lazy" decoding="async">
+                            <div class="story__text">
+                                <h3>JenaCraft - Schülerergebnisse</h3>
+                                <p class="story__date">08.01.2026</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.jenaCraft.description">Im Rahmen der Tätigkeit als wissenschaftliche Hilfskraft im DHLabor der Professur Digital Humanities wurden „Jena-Craft“-Workshops durchgeführt.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://4dcity.org/intro" target="_blank" rel="noopener noreferrer" data-i18n="common.links.presentation">Präsentation auf 4dcity</a>
+                                <a class="story__go" href="https://github.com/Datenflix007/jenaCraftImages" target="_blank" rel="noopener noreferrer" data-i18n="common.links.viewResults">Ergebnisse ansehen</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="story">
+                            <img class="story__image" src="https://github.com/Datenflix007/pnp_thesaurusMagistriNaumburgensis/raw/main/images/siegel.png" alt="PnP Siegel" loading="lazy" decoding="async">
+                            <div class="story__text">
+                                <h3>PnP: Schatz des Naumburger Meisters</h3>
+                                <p class="story__date">18.10.2025</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.pnp.description">Dieses PnP-Spiel wurde für einen Spieleabend entworfen und entwickelt. Es erzählt die Geschichte eines fiktiven Gerüchts über den Schatz des Naumburger Meisters. Verschiedene Figuren – Geschichtsstudent, Bürgermeister, Archivar und Dompropst – müssen kooperieren, Anträge ausfüllen und Rätsel lösen, aber auch der Intrige einer geheimnisvollen Loge entgehen.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://github.com/Datenflix007/pnp_thesaurusMagistriNaumburgensis" target="_blank" rel="noopener noreferrer" data-i18n="common.links.github">Auf GitHub ansehen</a>
+                                </p>
+                            </div>
+                        </article>
                     </div>
                 </div>
-                <div class="timeline-content">
-                    <h3>Digitales Tafelbild: Rom und China</h3>
-                    <p>2026<br /><br /></p>
-                    <p>Ein interaktives Tafelbild zum Vergleichen des Römischen Reiches und des Han-Reichs: Räume, Nachbarreiche und Verbindungen lassen sich auf einem Globus erkunden. <a href="https://datenflix007.github.io/DigitalesTafelbild-RomUndChina/" target="_blank" rel="noopener noreferrer">Tafelbild öffnen</a>.</p>
-                </div>
-            </article>
-
-            <article class="timeline-item left">
-                <div class="timeline-content">
-                    <h3>DesktopSim</h3>
-                    <p>2026<br /><br /></p>
-                    <p>Eine interaktive Desktop- und Betriebssystem-Simulation mit Terminal, Editor, IDE, Git-Lernumgebung, SQL-Studio, Programmierübungen und Diagrammwerkstatt. <a href="https://datenflix007.github.io/DesktopSim/" target="_blank" rel="noopener noreferrer">DesktopSim öffnen</a>.</p>
-                </div>
-                <div class="timeline-media">
-                    <div class="avatar-border">
-                        <img src="media/projekte/desktopsim-history.png" alt="DesktopSim mit Auswahl verschiedener Betriebssysteme" loading="lazy" decoding="async">
-                    </div>
-                </div>
-            </article>
-
-            <article class="timeline-item right">
-                <div class="timeline-media">
-                    <div class="avatar-border">
-                        <img src="https://raw.githubusercontent.com/Datenflix007/UBHeidelbergAuthorTracker/main/image/README/1784999419311.png" alt="UB Heidelberg Author Tracker">
-                    </div>
-                </div>
-                <div class="timeline-content">
-                    <h3>UB Heidelberg Author Tracker</h3>
-                    <p>25.07.2026<br /><br /></p>
-                    <p><span data-i18n="pages.home.timeline.ubHeidelberg.description">Ein lokales Forschungswerkzeug zum Erstellen von Autorenindizes historischer Zeitschriften. Der Collector ruft Metadaten von UB Heidelberg/DWork und ThULB/journals@UrMEL ab, aggregiert Beiträge nach Autorinnen und Autoren und erstellt daraus strukturierte JSON-/ZIP-Ausgaben.</span> <a href="https://github.com/Datenflix007/UBHeidelbergAuthorTracker" data-i18n="common.links.github">Auf GitHub ansehen</a>.</p>
-                </div>
-            </article>
-
-            <article class="timeline-item left">
-                <div class="timeline-content">
-                    <h3>NARA-Trace</h3>
-                    <p>25.07.2026<br /><br /></p>
-                    <p><span data-i18n="pages.home.timeline.naraTrace.description">Ein lokales, inoffizielles Forschungswerkzeug für quellennahe Personensuche im National Archives Catalog der U.S. National Archives and Records Administration. Die Anwendung unterstützt die Suche nach digitalisierten Beständen, Suchverläufen und Detailansichten mit Originalseite und Transkript.</span> <a href="https://github.com/Datenflix007/NARA-Trace" data-i18n="common.links.github">Auf GitHub ansehen</a>.</p>
-                </div>
-                <div class="timeline-media">
-                    <div class="avatar-border">
-                        <img src="https://raw.githubusercontent.com/Datenflix007/NARA-Trace/main/image/README/1784997630941.png" alt="NARA-Trace Suchoberfl&auml;che">
-                    </div>
-                </div>
-            </article>
-
-            <article class="timeline-item right">
-                <div class="timeline-media">
-                    <div class="avatar-border">
-                        <img src="media/projekte/jenaTramBoard.png" alt="JenaTramBoard Abfahrtstafel">
-                    </div>
-                </div>
-                <div class="timeline-content">
-                    <h3>JenaTramBoard</h3>
-                    <p>2026<br /><br /></p>
-                    <p><span data-i18n="pages.home.timeline.jenaTramBoard.description">Kleines Bastelprojekt: ein kompakter Abfahrtsmonitor für Jenaer Straßenbahnen mit lokaler Web-UI, Desktop-Fenster und Einstellungen für Haltestelle, Linienfilter, Darstellung und Zusatzdisplays.</span> <a href="https://github.com/Datenflix007/JenaTramBoard" data-i18n="common.links.github">Auf GitHub ansehen</a>.</p>
-                </div>
-            </article>
-
-            <article class="timeline-item left poster-entry">
-                <div class="timeline-content">
-                    <h3>Wissenschaftliches Plakat: Wenn Zeit Leben rettet.</h3>
-                    <p>07.06.2026<br /><br /></p>
-                    <p><span data-i18n="pages.home.timeline.poster.description">Im Rahmen des Studiums wurde das Modul „Informatik und Gesellschaft“ belegt, in dem ein wissenschaftliches Plakat erstellt wurde. Das Plakat und weiterführende Texte finden Sie in diesem</span> <a href="https://datenflix007.github.io/guides/WennZeitÜberLebenEntscheidet/" target="_blank" data-i18n="common.links.article">Artikel</a>.</p>
-                </div>
-                <div class="timeline-media">
-                    <div class="avatar-border poster-image">
-                        <img src="media/projekte/iug.png" alt="Wissenschaftliches Plakat">
-                    </div>
-                </div>
-            </article>
-
-            <article class="timeline-item right">
-                <div class="timeline-media">
-                    <div class="avatar-border">
-                        <img src="media/projekte/fheap.png" alt="Fibonacci Heap Visualisierung">
-                    </div>
-                </div>
-                <div class="timeline-content">
-                    <h3>AlgoDat-Kurs</h3>
-                    <p>Wintersemester 2025/2026<br /><br /></p>
-                    <p><span data-i18n="pages.home.timeline.algodat.description">Ein interaktiver Selbstlernkurs zu den Grundlagen der Algorithmen und Datenstrukturen – von Sortierverfahren über Graphentheorie bis hin zu komplexen Heap-Strukturen wie dem Fibonacci-Heap. Alle Konzepte werden mit Visualisierungen, Pseudocode und konkreten Beispielen aufbereitet. Der Kurs richtet sich an Studierende, die die Vorlesungsinhalte vertiefen oder eigenständig einsteigen möchten.</span> <a href="https://datenflix007.github.io/tools/AlgoDatCourse/" target="_blank" data-i18n="common.links.course">Zum Kurs</a>.</p>
-                </div>
-            </article>
-
-            <article class="timeline-item left">
-                <div class="timeline-content">
-                    <h3>Basic Knowledge Graph</h3>
-                    <p>25.04.2026<br /><br /></p>
-                    <p><span data-i18n="pages.home.timeline.basicKnowledgeGraph.description">Ein Repository rund um den Aufbau eines einfachen Knowledge Graphs.</span> <a href="https://github.com/Datenflix007/Basic-Knowledge-Graph" data-i18n="common.links.github">Auf GitHub ansehen</a>.</p>
-                </div>
-                <div class="timeline-media">
-                    <div class="avatar-border">
-                        <img src="media/projekte/bkg.png" alt="Basic Knowledge Graph">
-                    </div>
-                </div>
-            </article>
-
-            <article class="timeline-item right">
-                <div class="timeline-media">
-                    <div class="avatar-border">
-                        <img src="https://datenflix007.github.io/digital-worksheets/Jena_HistoricalJobs/img/icon.png" alt="Icon Naturerlebniszentrum">
-                    </div>
-                </div>
-                <div class="timeline-content">
-                    <h3>Digitales Arbeitsblatt: Der Jenaer Wald und wir</h3>
-                    <p>20.04.2026<br /><br /></p>
-                    <p><span data-i18n="pages.home.timeline.jenaForest.description">Ein interaktives digitales Arbeitsblatt für einen Workshop zur Geschichte des Jenaer Waldes. Schülerinnen und Schüler erkunden historische Forstberufe, recherchieren eigenständig und sammeln ihre Beobachtungen auf einem integrierten Notizblatt.</span> <a href="https://datenflix007.github.io/digital-worksheets/Jena_HistoricalJobs/" data-i18n="common.links.worksheet">Zum Arbeitsblatt</a>.</p>
-                </div>
-            </article>
-
-            <article class="timeline-item left">
-                <div class="timeline-content">
-                    <h3>MySQL-Trainee-Ground</h3>
-                    <p>17.01.2026<br /><br /></p>
-                    <p><span data-i18n="pages.home.timeline.mysqlTrainee.description">Via Docker wird hier die MySQL- und phpMyAdmin-Umgebung bereitgestellt, um SQL-Kenntnisse zu erlernen und zu vertiefen. Verschiedene Übungsaufgaben erleichtern das Arbeiten mit Datenbanken.</span> <a href="https://github.com/Datenflix007/MySQL_TraineeGround" data-i18n="common.links.github">Auf GitHub ansehen</a>.</p>
-                </div>
-                <div class="timeline-media">
-                    <div class="avatar-border">
-                        <img src="https://www.drwindows.de/news/wp-content/uploads/2020/04/mysql.workbench_pgb.png" alt="MySQL Workbench">
-                    </div>
-                </div>
-            </article>
-
-            <article class="timeline-item right">
-                <div class="timeline-media">
-                    <div class="avatar-border">
-                        <img src="https://github.com/Datenflix007/jenaCraftImages/raw/main/images/header.jpg" alt="JenaCraft"/>
-                    </div>
-                </div>
-                <div class="timeline-content">
-                    <h3>JenaCraft - Schülerergebnisse</h3>
-                    <p>08.01.2026<br /><br /></p>
-                    <p><span data-i18n="pages.home.timeline.jenaCraft.before4dCity">Im Rahmen der Tätigkeit als wissenschaftliche Hilfskraft im DHLabor der Professur Digital Humanities wurden „Jena-Craft“-Workshops durchgeführt. Für die Ergebnispräsentation besuchen Sie</span> <a href="https://4dcity.org/intro">4dcity</a>. <span data-i18n="pages.home.timeline.jenaCraft.beforeResults">Für die Sammlung der Workshop-Ergebnisse öffnen Sie die</span> <a href="https://github.com/Datenflix007/jenaCraftImages" data-i18n="common.links.results">Ergebnisse</a>.</p>
-                </div>
-            </article>
-
-            <article class="timeline-item left">
-                <div class="timeline-content">
-                    <h3>PnP: Schatz des Naumburger Meisters</h3>
-                    <p>18.10.2025<br /><br /></p>
-                    <p><span data-i18n="pages.home.timeline.pnp.description">Dieses PnP-Spiel wurde für einen Spieleabend entworfen und entwickelt. Es erzählt die Geschichte eines fiktiven Gerüchts über den Schatz des Naumburger Meisters. Verschiedene Figuren – Geschichtsstudent, Bürgermeister, Archivar und Dompropst – müssen kooperieren, Anträge ausfüllen und Rätsel lösen, aber auch der Intrige einer geheimnisvollen Loge entgehen.</span> <a href="https://github.com/Datenflix007/pnp_thesaurusMagistriNaumburgensis" data-i18n="common.links.github">Auf GitHub ansehen</a>.</p>
-                </div>
-                <div class="timeline-media">
-                    <div class="avatar-border">
-                        <img src="https://github.com/Datenflix007/pnp_thesaurusMagistriNaumburgensis/raw/main/images/siegel.png" alt="PnP Siegel">
-                    </div>
-                </div>
-            </article>
-
+            </div>
         </section>
 
     </main>
@@ -327,6 +330,31 @@
     </footer>
 
     <script>
+        // ── Intro: quote, highlights, map and timeline appear one after the other ──
+        async function initIntro() {
+            if (!playIntro) return;
+            const pause = (duration) => new Promise((resolve) => setTimeout(resolve, duration));
+            // Scrolling skips the wait for the quote, so nobody ends up in an empty page.
+            const scrolled = new Promise((resolve) => window.addEventListener('scroll', resolve, { once: true, passive: true }));
+            const lastChar = [...document.querySelectorAll('.quote-handwritten .char')].at(-1);
+            const written = Promise.all((lastChar?.getAnimations() || []).map((animation) => animation.finished)).catch(() => {});
+            await Promise.race([written.then(() => pause(500)), scrolled]);
+
+            for (const section of document.querySelectorAll('.showcase, .knowledge-graph-section, .stories')) {
+                await new Promise((resolve) => {
+                    // Sections above the viewport count as reached, too.
+                    const observer = new IntersectionObserver(([entry]) => {
+                        if (!entry.isIntersecting) return;
+                        observer.disconnect();
+                        resolve();
+                    }, { rootMargin: '100000px 0px 0px 0px' });
+                    observer.observe(section);
+                });
+                section.classList.add('is-revealed');
+                await pause(450);
+            }
+        }
+
         // ── Quote char-by-char animation ─────────────────────────────
         function buildChars(el, startIndex = 0) {
             const text = el.textContent;
@@ -446,8 +474,279 @@
                 });
             }
 
+            initShowcase();
+            initTimeline();
             initKnowledgeGraph();
+            initIntro();
         });
+
+        // ── Highlights and timeline ──────────────────────────────────
+        // Entries with data-highlight="1", "2", … also appear on the stage, in that order.
+        function initShowcase() {
+            const showcase = document.getElementById('showcase');
+            const stories = [...document.querySelectorAll('.story[data-highlight]')]
+                .sort((a, b) => Number(a.dataset.highlight) - Number(b.dataset.highlight));
+            if (!showcase || !stories.length) return;
+            const stage = showcase.querySelector('.showcase__stage');
+            const strip = showcase.querySelector('.showcase__strip');
+
+            const items = stories.map((story, index) => {
+                const image = story.querySelector('.story__image').cloneNode();
+                image.className = '';
+                image.loading = 'eager';
+
+                const text = story.querySelector('.story__text').cloneNode(true);
+                text.className = 'showcase__text';
+                const slide = document.createElement('div');
+                slide.className = 'showcase__slide';
+                slide.append(image, text);
+                stage.appendChild(slide);
+
+                const thumb = image.cloneNode();
+                thumb.alt = '';
+                thumb.removeAttribute('data-i18n-alt');
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.append(thumb, story.querySelector('h3').textContent);
+                button.addEventListener('click', () => show(index));
+                strip.appendChild(button);
+                return { slide, button };
+            });
+
+            function show(active) {
+                items.forEach(({ slide, button }, index) => {
+                    slide.classList.toggle('is-active', index === active);
+                    button.setAttribute('aria-pressed', String(index === active));
+                });
+            }
+            show(0);
+            showcase.hidden = false;
+        }
+
+        // A red thread with a knot for every entry. The knot of the current entry loosens into an open loop.
+        function createThread(svg, stories) {
+            svg.innerHTML = `<defs><linearGradient id="thread-color" gradientUnits="userSpaceOnUse" x1="0" x2="0">
+                <stop class="thread-past"/><stop class="thread-next" offset="1"/></linearGradient></defs>
+                <path class="thread-fray"/><path class="thread-line"/><path class="thread-twist"/>
+                <path class="thread-gap"/><path class="thread-line"/><path class="thread-twist"/>`
+                + stories.map((story) => `<circle class="thread-bead${story.dataset.highlight ? ' is-highlight' : ''}"/>`).join('');
+            const gradient = svg.querySelector('linearGradient');
+            const [fray, line, twist, gap, overLine, overTwist] = svg.querySelectorAll(':scope > path');
+            const beads = [...svg.querySelectorAll('.thread-bead')];
+
+            // Projection of an overhand knot; it crosses itself at ±0.52, ±1.73 and ±1.93.
+            const END = 1.98;
+            const KNOT = Array.from({ length: 67 }, (_, step) => {
+                const t = -END + step / 66 * 2 * END;
+                return { t, x: t ** 4 - 4 * t ** 2 + 2, y: (t ** 3 - 3 * t) * 1.3 };
+            });
+            const SLOPE = { x: 4 * END ** 3 - 8 * END, y: (3 * END ** 2 - 3) * 1.3 };
+            const SLOPE_LENGTH = Math.hypot(SLOPE.x, SLOPE.y);
+            // Parts that lie on top, so that over and under alternate along the thread.
+            const OVER = [[-1.98, -1.83], [-.82, -.22], [1.6, 1.83]];
+
+            const toPath = (points) => points.map(([x, y], index) => `${index ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
+
+            // Short slanted strokes across the thread make it look like twisted yarn.
+            function yarn(points, width) {
+                let path = '';
+                let rest = 2;
+                for (let i = 1; i < points.length; i += 1) {
+                    const [x0, y0] = points[i - 1];
+                    const dx = points[i][0] - x0;
+                    const dy = points[i][1] - y0;
+                    const length = Math.hypot(dx, dy) || 1;
+                    for (; rest <= length; rest += 4) {
+                        const x = x0 + dx / length * rest;
+                        const y = y0 + dy / length * rest;
+                        const a = (dx * 1.3 - dy * width * .36) / length;
+                        const b = (dy * 1.3 + dx * width * .36) / length;
+                        path += `M${(x - a).toFixed(1)} ${(y - b).toFixed(1)}L${(x + a).toFixed(1)} ${(y + b).toFixed(1)}`;
+                    }
+                    rest -= length;
+                }
+                return path;
+            }
+
+            return function draw({ centers, weights, height, reached, top = 0, bottom = height }) {
+                // Only the visible part is drawn, which keeps scrolling smooth.
+                const visible = ([, y]) => y > top - 40 && y < bottom + 40;
+                const narrow = window.matchMedia('(max-width: 760px)').matches;
+                const axis = narrow ? 21 : 38;
+                const width = narrow ? 4 : 5;
+                const points = [];
+                const over = [];
+                // Loose stretch of thread between two knots.
+                const connect = (from, to) => {
+                    const pull = Math.min(90, (to.y - from.y) * .9);
+                    for (let step = 1; step < 20; step += 1) {
+                        const s = step / 20;
+                        const a = 2 * s ** 3 - 3 * s ** 2 + 1;
+                        const b = s ** 3 - 2 * s ** 2 + s;
+                        const c = s ** 3 - s ** 2;
+                        points.push([
+                            a * from.x + (1 - a) * to.x + (b * from.dx + c * to.dx) * pull,
+                            a * from.y + (1 - a) * to.y + (b * from.dy + c * to.dy) * pull
+                        ]);
+                    }
+                };
+                let previous = { x: axis, y: 6, dx: 0, dy: 1 };
+                points.push([previous.x, previous.y]);
+                centers.forEach((center, index) => {
+                    const size = (narrow ? 2.5 : 3) + weights[index] * (narrow ? 4 : 7.5);
+                    const side = index % 2 ? -1 : 1;
+                    const knot = KNOT.map(({ x, y }) => [axis + x * size * side, center + y * size]);
+                    const slope = { dx: SLOPE.x / SLOPE_LENGTH * side, dy: SLOPE.y / SLOPE_LENGTH };
+                    connect(previous, { x: knot[0][0], y: knot[0][1], dx: -slope.dx, dy: slope.dy });
+                    points.push(...knot);
+                    if (visible([axis, center])) {
+                        OVER.forEach(([start, end]) => over.push(knot.filter((_, step) => KNOT[step].t >= start && KNOT[step].t <= end)));
+                    }
+                    const [x, y] = knot.at(-1);
+                    previous = { x, y, ...slope };
+                    beads[index].setAttribute('cx', axis);
+                    beads[index].setAttribute('cy', center.toFixed(1));
+                    beads[index].setAttribute('r', (weights[index] * (narrow ? 4 : 6.5)).toFixed(2));
+                });
+                const end = { x: axis, y: height - 6, dx: 0, dy: 1 };
+                connect(previous, end);
+                points.push([end.x, end.y]);
+
+                const overPath = over.map(toPath).join('');
+                const shown = points.slice(points.findIndex(visible), points.findLastIndex(visible) + 1);
+                line.setAttribute('d', toPath(shown));
+                twist.setAttribute('d', yarn(shown, width));
+                gap.setAttribute('d', overPath);
+                overLine.setAttribute('d', overPath);
+                overTwist.setAttribute('d', over.map((part) => yarn(part, width)).join(''));
+                fray.setAttribute('d', [-4, -1, 3].map((x) => `M${axis} 7q${x / 3}-6 ${x}-13M${axis} ${height - 7}q${x / 3} 6 ${x} 13`).join(''));
+                gradient.setAttribute('y1', reached);
+                gradient.setAttribute('y2', reached + 70);
+            };
+        }
+
+        // While the timeline is pinned, scrolling moves the focus from entry to entry:
+        // the current one unfolds, its neighbours fold back into compact rows.
+        function initTimeline() {
+            const section = document.getElementById('stories');
+            if (!section) return;
+            const track = section.querySelector('.stories__track');
+            const view = section.querySelector('.stories__view');
+            const list = section.querySelector('.stories__list');
+            const stories = [...list.querySelectorAll('.story')];
+            const drawThread = createThread(section.querySelector('.stories__thread'), stories);
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const COMPACT = 84;
+            const GAP = 14;
+            let live = false;
+            let headerHeight = 0;
+            let viewHeight = 0;
+            let step = 320; // Scroll distance per entry in pixels.
+            let expanded = [];
+            let frame = 0;
+
+            function measure() {
+                headerHeight = document.querySelector('.site-header')?.offsetHeight || 0;
+                viewHeight = document.documentElement.clientHeight - headerHeight;
+                section.classList.add('is-live');
+                stories.forEach((story) => {
+                    story.style.setProperty('--w', 1);
+                    story.style.removeProperty('--h');
+                });
+                const narrow = window.matchMedia('(max-width: 760px)').matches;
+                expanded = stories.map((story) => {
+                    const text = story.querySelector('.story__text');
+                    return Math.max(narrow ? 0 : 340, text.offsetTop + text.offsetHeight + (narrow ? 22 : 32));
+                });
+
+                // Without motion or enough height, the entries stay a normal, fully readable list.
+                live = !reducedMotion.matches && Math.max(...expanded) <= viewHeight - 24;
+                section.classList.toggle('is-live', live);
+                if (!live) {
+                    track.style.height = '';
+                    view.style.cssText = '';
+                    list.style.transform = '';
+                    stories.forEach((story) => {
+                        story.style.cssText = '';
+                        story.classList.add('is-current');
+                    });
+                    drawStatic();
+                    return;
+                }
+                step = Math.max(320, Math.round(Math.max(...expanded) * 0.95));
+                view.style.top = `${headerHeight}px`;
+                view.style.height = `${viewHeight}px`;
+                track.style.height = `${viewHeight + (stories.length - 1) * step}px`;
+                update();
+            }
+
+            function drawStatic() {
+                if (live) return;
+                drawThread({
+                    centers: stories.map((story) => story.offsetTop + story.offsetHeight / 2),
+                    weights: stories.map(() => 1),
+                    height: list.offsetHeight,
+                    reached: list.offsetHeight
+                });
+            }
+
+            function update() {
+                frame = 0;
+                if (!live) return;
+                const position = Math.max(0, Math.min(stories.length - 1, (headerHeight - track.getBoundingClientRect().top) / step));
+                // Rest briefly on every entry and change over gently in between.
+                const base = Math.floor(position);
+                const t = Math.max(0, Math.min(1, (position - base - 0.15) / 0.7));
+                const focus = base + t * t * (3 - 2 * t);
+
+                let top = 0;
+                let center = 0;
+                const centers = [];
+                const weights = [];
+                stories.forEach((story, index) => {
+                    const weight = Math.max(0, 1 - Math.abs(index - focus));
+                    const height = COMPACT + weight * (expanded[index] - COMPACT);
+                    centers.push(top + height / 2);
+                    weights.push(weight);
+                    center += (top + height / 2) * weight;
+                    top += height + GAP;
+                    story.style.height = `${height}px`;
+                    story.style.setProperty('--h', `${height}px`);
+                    story.style.setProperty('--w', weight.toFixed(4));
+                    story.classList.toggle('is-current', weight > 0.5);
+                });
+                const listHeight = top - GAP;
+                const shift = Math.min(24, Math.max(viewHeight - listHeight - 24, viewHeight / 2 - center));
+                list.style.transform = `translate3d(0, ${shift}px, 0)`;
+                drawThread({ centers, weights, height: listHeight, reached: center, top: -shift, bottom: viewHeight - shift });
+            }
+
+            function schedule() {
+                if (!frame) frame = requestAnimationFrame(update);
+            }
+
+            function goTo(index, behavior) {
+                window.scrollTo({ top: window.scrollY + track.getBoundingClientRect().top - headerHeight + index * step, behavior });
+            }
+
+            stories.forEach((story, index) => {
+                story.addEventListener('click', () => {
+                    if (live && !story.classList.contains('is-current')) goTo(index, 'smooth');
+                });
+                story.addEventListener('focusin', () => {
+                    // Wait until the browser has finished its own scrolling to the focused link.
+                    if (live && !story.classList.contains('is-current')) requestAnimationFrame(() => goTo(index, 'instant'));
+                });
+            });
+            window.addEventListener('scroll', schedule, { passive: true });
+            window.addEventListener('resize', measure);
+            reducedMotion.addEventListener('change', measure);
+            // Images that load later change the height of the static list.
+            new ResizeObserver(drawStatic).observe(list);
+            document.addEventListener('datenflix:i18n-applied', measure);
+            document.fonts?.ready.then(measure);
+            measure();
+        }
 
         async function initKnowledgeGraph() {
             const stage = document.getElementById('knowledgeStage');
@@ -459,15 +758,12 @@
             const suggestions = document.getElementById('repoSuggestions');
             const searchHistory = document.getElementById('repoSearchHistory');
             const status = document.getElementById('graphStatus');
-            const filterChips = document.getElementById('knowledgeFilterChips');
-            const tagSearch = document.getElementById('knowledgeTagSearch');
-            const filterReset = document.getElementById('knowledgeFilterReset');
-            const filterPanel = document.getElementById('knowledgeFilterPanel');
-            const filterToggle = document.getElementById('knowledgeFilterToggle');
             const zoomOut = document.getElementById('graphZoomOut');
             const zoomIn = document.getElementById('graphZoomIn');
             const resetView = document.getElementById('graphReset');
             const searchCore = document.querySelector('.search-core');
+            const mapHint = document.getElementById('knowledgeHint');
+            const mapDone = document.getElementById('knowledgeDone');
             const exploreDock = document.getElementById('exploreDock');
             const exploreCards = document.getElementById('exploreCards');
             const exploreNow = document.getElementById('exploreNow');
@@ -475,27 +771,21 @@
             const exploreBookmarks = document.getElementById('exploreBookmarks');
             const exploreBookmarksList = document.getElementById('exploreBookmarksList');
             const explorePaths = document.getElementById('explorePaths');
-            const exploreCollections = document.getElementById('exploreCollections');
             const exploreChangelogList = document.getElementById('exploreChangelogList');
-            if (!stage || !pan || !svg || !clustersHost || !nodesHost || !searchInput || !suggestions || !status || !filterChips || !tagSearch || !filterReset) return;
+            if (!stage || !pan || !svg || !clustersHost || !nodesHost || !searchInput || !suggestions || !status) return;
             const t = (key, fallback, replacements) => window.DatenflixI18n?.translate(key, replacements) || fallback;
 
             const repo = { owner: 'datenflix007', repo: 'datenflix007.github.io', branch: 'main' };
-            const siblingRepositories = [
-                { repo: 'tools', category: 'Tool', baseUrl: 'https://datenflix007.github.io/tools/' },
-                { repo: 'guides', category: 'Guide', baseUrl: 'https://datenflix007.github.io/guides/' },
-                { repo: 'digital-worksheets', category: 'Digitales Arbeitsblatt', baseUrl: 'https://datenflix007.github.io/digital-worksheets/' }
-            ];
-            const graphSize = { width: 3400, height: 2400 };
+            const graphSize = { width: 6000, height: 6000 };
+            const LABEL_SCALE = 0.5;
+            const MAX_SCALE = 2.4;
+            let fitScale = 0.3;
+            let home = { x: graphSize.width / 2, y: graphSize.height / 2 };
             let clusterBoxes = {};
             let nodes = [];
-            let edges = [];
             let selectedId = null;
             let drag = null;
-            let view = { x: 0, y: 0, scale: 0.42 };
-            const activeFilters = new Set();
-            const nodeMap = new Map();
-            const contentCache = new Map();
+            let view = { x: 0, y: 0, scale: 0.3 };
             const BOOKMARK_KEY = 'datenflix:bookmarks';
             const SEARCH_HISTORY_KEY = 'datenflix:search-history';
             const PATH_PROGRESS_KEY = 'datenflix:path-progress';
@@ -541,310 +831,242 @@
                 }));
             }
 
-            function createNode(path, title, kind, summary = '') {
-                const id = path.replace(/[^a-z0-9]+/gi, '-').replace(/(^-|-$)/g, '').toLowerCase() || 'node';
-                const node = { id, path, title, kind, summary, source: 'live' };
-                nodes.push(node);
-                nodeMap.set(path, node);
-                return node;
-            }
-
-            function addEdge(from, to, weight = 1) {
-                if (!from || !to || from === to) return;
-                if (shouldSkipEdge(from, to)) return;
-                const key = [from, to].sort().join('|');
-                if (edges.some((edge) => edge.key === key)) return;
-                edges.push({ key, from, to, weight });
-            }
-
-            function findNodeByTitle(title) {
-                const needle = normalize(title);
-                return nodes.find((node) => normalize(node.title) === needle);
-            }
-
-            function addConceptEdge(fromTitle, toTitle, weight = 1.1) {
-                const from = findNodeByTitle(fromTitle);
-                const to = findNodeByTitle(toTitle);
-                if (from && to) addEdge(from.id, to.id, weight);
-            }
-
-            function shouldSkipEdge(from, to) {
-                if (from.includes('lautstaerke') || to.includes('lautstaerke')) return true;
-                const a = nodes.find((node) => node.id === from);
-                const b = nodes.find((node) => node.id === to);
-                if (!a || !b) return true;
-                const aCategory = nodeCategory(a);
-                const bCategory = nodeCategory(b);
-                if (aCategory !== bCategory) return true;
-                if (['tools', 'projects', 'guides', 'worksheets'].includes(aCategory)) return true;
-                if (aCategory === 'references' && bCategory === 'references') {
-                    const allowed = new Set([
-                        ['paper-commitment-cultural-heritage', 'publication-jenacraft'].sort().join('|'),
-                        ['paper-urban-history-minecraft-chatgpt', 'publication-jenacraft'].sort().join('|'),
-                        ['publication-gothacraft', 'publication-jenacraft'].sort().join('|')
-                    ]);
-                    return !allowed.has([from, to].sort().join('|'));
-                }
-                if (aCategory === 'automata' && bCategory === 'automata') {
-                    const allowed = new Set([
-                        ['automata-course', 'automata-vorwort'].sort().join('|'),
-                        ['automata-vorwort', 'automata-chomsky'].sort().join('|'),
-                        ['automata-vorwort', 'automata-berechenbarkeit'].sort().join('|'),
-                        ['automata-dfa', 'automata-nfa'].sort().join('|'),
-                        ['automata-nfa', 'automata-beweise'].sort().join('|'),
-                        ['automata-chomsky', 'automata-dfa'].sort().join('|'),
-                        ['automata-chomsky', 'automata-nfa'].sort().join('|'),
-                        ['automata-chomsky', 'automata-pda'].sort().join('|'),
-                        ['automata-berechenbarkeit', 'automata-tm'].sort().join('|'),
-                        ['automata-beweise', 'automata-wortlaut'].sort().join('|')
-                    ]);
-                    return !allowed.has([from, to].sort().join('|'));
-                }
-                return false;
-            }
-
-            function setView(next) {
+            // Below LABEL_SCALE the map shows themed bubbles with dots, above it the individual entries.
+            function setView(next, animate = false) {
                 view = {
                     x: Number.isFinite(next.x) ? next.x : view.x,
                     y: Number.isFinite(next.y) ? next.y : view.y,
-                    scale: Math.min(2.4, Math.max(0.2, Number.isFinite(next.scale) ? next.scale : view.scale))
+                    scale: clampScale(Number.isFinite(next.scale) ? next.scale : view.scale)
                 };
+                pan.classList.toggle('is-gliding', animate);
+                pan.style.setProperty('--k', view.scale);
                 pan.style.transform = `translate(calc(-50% + ${view.x}px), calc(-50% + ${view.y}px)) scale(${view.scale})`;
+                stage.classList.toggle('is-overview', view.scale < LABEL_SCALE);
             }
 
-            function resetGraphView() {
-                const availableWidth = Math.max(1, stage.clientWidth);
-                const availableHeight = Math.max(1, stage.clientHeight);
-                const fitScale = Math.min(availableWidth / graphSize.width, availableHeight / graphSize.height) * 0.88;
-                setView({ x: 0, y: 0, scale: Math.max(0.2, Math.min(0.62, fitScale)) });
+            function clampScale(scale) {
+                return Math.min(MAX_SCALE, Math.max(fitScale * 0.8, scale));
             }
 
-            function zoomGraph(multiplier, originX = stage.clientWidth / 2, originY = stage.clientHeight / 2) {
-                const nextScale = Math.min(2.4, Math.max(0.2, view.scale * multiplier));
-                const rect = stage.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2 + view.x;
-                const centerY = rect.top + rect.height / 2 + view.y;
-                const dx = originX + rect.left - centerX;
-                const dy = originY + rect.top - centerY;
+            // Part of the stage that is not covered by the controls.
+            function freeArea() {
+                const top = 14;
+                const bottom = stage.clientWidth > 1000 ? 74 : 116;
+                return {
+                    width: Math.max(240, stage.clientWidth - 32),
+                    height: Math.max(240, stage.clientHeight - top - bottom),
+                    offsetX: 0,
+                    offsetY: (top - bottom) / 2
+                };
+            }
+
+            function centerOn(x, y, scale, animate = true) {
+                const area = freeArea();
+                const nextScale = clampScale(scale);
+                setView({
+                    scale: nextScale,
+                    x: area.offsetX + (graphSize.width / 2 - x) * nextScale,
+                    y: area.offsetY + (graphSize.height / 2 - y) * nextScale
+                }, animate);
+            }
+
+            function resetGraphView(animate = false) {
+                centerOn(home.x, home.y, fitScale, animate);
+            }
+
+            function focusCluster(category) {
+                const box = clusterBoxes[category];
+                if (!box) return;
+                const area = freeArea();
+                const scale = Math.min(area.width / box.w, area.height / box.h) * 0.96;
+                centerOn(box.x + box.w / 2, box.y + box.h / 2, Math.min(1.1, Math.max(0.64, scale)));
+            }
+
+            function zoomGraph(multiplier, originX = stage.clientWidth / 2, originY = stage.clientHeight / 2, animate = false) {
+                const nextScale = clampScale(view.scale * multiplier);
+                const dx = originX - stage.clientWidth / 2 - view.x;
+                const dy = originY - stage.clientHeight / 2 - view.y;
                 const ratio = nextScale / view.scale;
                 setView({
                     scale: nextScale,
                     x: view.x - dx * (ratio - 1),
                     y: view.y - dy * (ratio - 1)
-                });
+                }, animate);
             }
 
-            function inferTitle(path) {
-                const clean = path.replace(/^\//, '').replace(/\\/g, '/');
-                const parts = clean.split('/').filter(Boolean);
-                const last = parts[parts.length - 1] || 'Start';
-                const base = last.replace(/\.(html|md|txt)$/i, '');
-                if (/^readme$/i.test(base) && parts.length > 1) {
-                    return displayName(parts[parts.length - 2]);
-                }
-                const fallback = base === 'index' && parts.length > 1 ? parts[parts.length - 2] : base;
-                return displayName(fallback);
-            }
-
-            function displayName(value) {
-                const aliases = {
-                    'AlltagsLabor': 'Alltagslabor',
-                    'DAB_naturerlebniszentrum': 'Der Jenaer Wald und wir',
-                    'AlgoDatCourse': 'Algorithmen und Datenstrukturen',
-                    'DatastructureLab': 'DatastructureLab',
-                    'AutomataLab': 'AutomataLab',
-                    'markdownGenerator': 'Markdown-Generator',
-                    'PaperMaker': 'Paper-Maker',
-                    'manuscriptMaker': 'Manuskript-Maker',
-                    'memeMaker': 'Meme-Maker',
-                    'qrgenerator': 'QR-Generator',
-                    'scrum4school': 'Scrum 4 School',
-                    'SchoolNotebook': 'School-Notebook',
-                    'tivisualiser': 'TIVisualizer',
-                    'titrainer': 'TI-Trainer',
-                    'regie': 'Regie Wall',
-                    'AlgorithmPlanner': 'AlgorithmPlanner',
-                    'WennZeitÜberLebenEntscheidet': 'Wenn Zeit über Leben entscheidet'
-                };
-                if (aliases[value]) return aliases[value];
-                return String(value || 'Inhalt').replace(/[-_]+/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
-            }
-
-            function inferKind(path) {
-                if (path.startsWith('src/modules/')) return 'Modul';
-                if (path.startsWith('src/guides/')) return 'Guide';
-                if (path.startsWith('src/')) return 'Seite';
-                if (path.startsWith('README')) return 'Projekt';
-                return 'Inhalt';
-            }
-
-            async function fetchText(path) {
-                if (contentCache.has(path)) return contentCache.get(path);
-                const url = `https://raw.githubusercontent.com/${repo.owner}/${repo.repo}/${repo.branch}/${path}`;
-                const response = await fetch(url);
-                if (!response.ok) throw new Error(`Konnte ${path} nicht laden`);
-                const text = await response.text();
-                contentCache.set(path, text);
-                return text;
-            }
-
-            async function loadSiblingRepositoryNodes() {
-                await Promise.all(siblingRepositories.map(async (source) => {
-                    try {
-                        const response = await fetch(`https://api.github.com/repos/${repo.owner}/${source.repo}/git/trees/main?recursive=1`);
-                        if (!response.ok) throw new Error(`${source.repo} nicht erreichbar`);
-                        const tree = await response.json();
-                        const files = Array.isArray(tree.tree) ? tree.tree : [];
-                        files
-                            .filter((entry) => entry.type === 'blob' && /\.html$/i.test(entry.path))
-                            .filter((entry) => entry.path !== 'index.html')
-                            .filter((entry) => !/^(Referenzen|kontakt|projekte)\.html$/i.test(entry.path))
-                            .forEach((entry) => {
-                                const path = `${source.baseUrl}${entry.path}`;
-                                if (nodeMap.has(path)) return;
-                                const title = inferTitle(entry.path);
-                                if (nodes.some((node) => normalize(node.title) === normalize(title) && nodeCategory(node) === nodeCategory({ kind: source.category, title, path }))) return;
-                                const node = createNode(path, title, source.category, `Dynamisch aus dem Repository ${source.repo} gelesen.`);
-                                node.source = source.repo;
-                            });
-                    } catch (error) {
-                        // Das Hauptportal bleibt benutzbar, wenn ein Schwester-Repository temporär nicht erreichbar ist.
+            // Staggered rows, filled from the centre, so every group ends up roughly circular.
+            function clusterSlots(count) {
+                const pitchX = 206;
+                const pitchY = count > 12 ? 76 : 96;
+                const slots = [];
+                const reach = Math.ceil(Math.sqrt(count)) + 3;
+                for (let row = -reach * 2; row <= reach * 2; row += 1) {
+                    for (let col = -reach; col <= reach; col += 1) {
+                        slots.push({ x: (col + (row % 2 ? 0.5 : 0)) * pitchX, y: row * pitchY });
                     }
-                }));
+                }
+                const used = slots
+                    .sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))
+                    .slice(0, count)
+                    .sort((a, b) => a.y - b.y || a.x - b.x);
+                const middle = (key) => (Math.min(...used.map((slot) => slot[key])) + Math.max(...used.map((slot) => slot[key]))) / 2;
+                const midX = middle('x');
+                const midY = middle('y');
+                return used.map((slot) => ({ x: slot.x - midX, y: slot.y - midY }));
             }
 
             function layoutClusterBoxes() {
-                const categoryOrder = ['worksheets', 'algodat', 'automata', 'projects', 'references', 'tools', 'guides'];
+                const angles = { worksheets: -142, automata: -92, projects: -42, tools: 8, algodat: 62, guides: 138, references: -178 };
                 const counts = new Map();
                 nodes.forEach((node) => {
                     const category = nodeCategory(node);
                     if (category !== 'pages') counts.set(category, (counts.get(category) || 0) + 1);
                 });
-                const layoutWidth = 4200;
-                const layoutHeight = 3200;
-                const core = { x: layoutWidth / 2, y: layoutHeight / 2 };
-                const orbits = {
-                    worksheets: { angle: -152, radius: 1200 },
-                    automata: { angle: -97, radius: 1170 },
-                    projects: { angle: -36, radius: 1250 },
-                    tools: { angle: 17, radius: 1300 },
-                    algodat: { angle: 58, radius: 1450 },
-                    guides: { angle: 132, radius: 1260 },
-                    references: { angle: 166, radius: 1250 }
-                };
-                const shapes = [
-                    '50%',
-                    '48% 52% 50% 50% / 50% 48% 52% 50%',
-                    '52% 48% 50% 50% / 48% 52% 48% 52%'
-                ];
-                clusterBoxes = {};
-                categoryOrder.filter((category) => counts.has(category)).forEach((category, index) => {
+                const bubbles = Object.keys(angles).filter((category) => counts.has(category)).map((category) => {
                     const count = counts.get(category);
-                    const columns = Math.max(1, Math.min(6, Math.ceil(Math.sqrt(count * 1.5))));
-                    const rows = Math.max(1, Math.ceil(count / columns));
-                    const width = Math.max(500, Math.min(1280, 400 + columns * 190));
-                    const height = Math.max(340, Math.min(1050, 210 + rows * 120));
-                    const orbit = orbits[category] || { angle: index * (360 / categoryOrder.length), radius: 1220 };
-                    const radians = orbit.angle * Math.PI / 180;
-                    const centerX = core.x + Math.cos(radians) * orbit.radius;
-                    const centerY = core.y + Math.sin(radians) * orbit.radius;
-                    const x = Math.max(80, Math.min(layoutWidth - width - 80, centerX - width / 2));
-                    const y = Math.max(80, Math.min(layoutHeight - height - 80, centerY - height / 2));
-                    clusterBoxes[category] = {
-                        x,
-                        y,
-                        w: width,
-                        h: height,
-                        radius: shapes[index % shapes.length],
+                    const slots = clusterSlots(count);
+                    const probe = document.createElement('span');
+                    probe.className = 'knowledge-cluster__label';
+                    probe.innerHTML = `${escapeHtml(categoryLabel(category))} <b>${count}/${count}</b>`;
+                    clustersHost.appendChild(probe);
+                    const label = probe.offsetWidth * 1.04;
+                    probe.remove();
+                    return {
+                        category,
+                        slots,
+                        label,
+                        radius: Math.max(270, ...slots.map((slot) => Math.hypot(Math.abs(slot.x) + 92, Math.abs(slot.y) + 30) + 34)),
+                        angle: angles[category] * Math.PI / 180
+                    };
+                });
+
+                // Pack in screen pixels: titles and search keep their size, so look for the largest map scale that still fits.
+                const area = freeArea();
+                const coreWidth = (searchCore?.offsetWidth || 320) + 24;
+                const corePoint = { x: area.width / 2, y: area.width < area.height * 1.1 ? 62 : area.height / 2 };
+                const coreRect = { left: corePoint.x - coreWidth / 2, right: corePoint.x + coreWidth / 2, top: corePoint.y - 62, bottom: corePoint.y + 82 };
+                const gap = area.width < 600 ? 12 : 24;
+                const labelRect = (item) => ({ left: item.x - item.label / 2 - 5, right: item.x + item.label / 2 + 5, top: item.y - item.r - 19, bottom: item.y - item.r + 19 });
+
+                // Vector that moves a circle out of a rectangle, or null when they do not touch.
+                const circlePush = (item, rect, space) => {
+                    const dx = item.x - Math.max(rect.left, Math.min(rect.right, item.x));
+                    const dy = item.y - Math.max(rect.top, Math.min(rect.bottom, item.y));
+                    const distance = Math.hypot(dx, dy);
+                    if (distance >= item.r + space) return null;
+                    if (distance) return { x: dx / distance * (item.r + space - distance), y: dy / distance * (item.r + space - distance) };
+                    const down = item.y > (rect.top + rect.bottom) / 2 ? 1 : -1;
+                    return { x: 0, y: down * (item.r + space) };
+                };
+                const rectPush = (a, b) => {
+                    const x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                    const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                    if (x <= 0 || y <= 0) return null;
+                    return x < y
+                        ? { x: a.left + a.right < b.left + b.right ? -x : x, y: 0 }
+                        : { x: 0, y: a.top + a.bottom < b.top + b.bottom ? -y : y };
+                };
+
+                const pack = (scale, turn) => {
+                    const items = bubbles.map((bubble) => ({
+                        bubble,
+                        label: bubble.label,
+                        r: bubble.radius * scale,
+                        x: area.width / 2 + Math.cos(bubble.angle + turn) * area.width * 0.36,
+                        y: area.height / 2 + Math.sin(bubble.angle + turn) * area.height * 0.34
+                    }));
+                    for (let step = 0; step < 110; step += 1) {
+                        let worst = 0;
+                        const move = (item, push, share) => {
+                            item.x += push.x * share;
+                            item.y += push.y * share;
+                            worst = Math.max(worst, Math.abs(push.x), Math.abs(push.y));
+                        };
+                        items.forEach((a, index) => {
+                            items.slice(index + 1).forEach((b) => {
+                                const dx = a.x - b.x;
+                                const dy = a.y - b.y;
+                                const distance = Math.hypot(dx, dy) || 1;
+                                const overlap = a.r + b.r + gap - distance;
+                                const pushes = [
+                                    overlap > 0 ? { x: dx / distance * overlap, y: dy / distance * overlap } : null,
+                                    rectPush(labelRect(a), labelRect(b)),
+                                    circlePush(a, labelRect(b), 4)
+                                ];
+                                const back = circlePush(b, labelRect(a), 4);
+                                if (back) pushes.push({ x: -back.x, y: -back.y });
+                                pushes.filter(Boolean).forEach((push) => {
+                                    move(a, push, 0.5);
+                                    move(b, push, -0.5);
+                                });
+                            });
+                            [circlePush(a, coreRect, gap), rectPush(labelRect(a), coreRect)].filter(Boolean).forEach((push) => move(a, push, 1));
+                            const side = Math.max(a.r + 10, a.label / 2);
+                            const x = Math.max(side, Math.min(area.width - side, a.x));
+                            const y = Math.max(a.r + 18, Math.min(area.height - a.r - 10, a.y));
+                            move(a, { x: x - a.x, y: y - a.y }, 1);
+                        });
+                        if (worst < 0.5) return items;
+                    }
+                    return null;
+                };
+
+                // Narrow screens are harder to fill, so try more starting arrangements there.
+                const turns = area.width < 600 ? [0, 0.35, -0.35, 0.8, -0.8, 1.6, -1.6, 3.14] : [0, 0.35, -0.35, 0.8, -0.8];
+                const findPacking = (scale) => {
+                    for (const turn of turns) {
+                        const items = pack(scale, turn);
+                        if (items) return items;
+                    }
+                    return null;
+                };
+                let low = 0.05;
+                let high = 0.48;
+                let best = null;
+                for (let step = 0; step < 7; step += 1) {
+                    const middle = (low + high) / 2;
+                    const items = findPacking(middle);
+                    if (items) {
+                        best = items;
+                        low = middle;
+                    } else {
+                        high = middle;
+                    }
+                }
+                best = best || pack(low, 0) || bubbles.map((bubble) => ({
+                    bubble,
+                    x: area.width / 2 + Math.cos(bubble.angle) * area.width * 0.36,
+                    y: area.height / 2 + Math.sin(bubble.angle) * area.height * 0.34
+                }));
+                fitScale = low;
+
+                const core = { x: graphSize.width / 2, y: graphSize.height / 2 };
+                home = {
+                    x: core.x + (area.width / 2 - corePoint.x) / low,
+                    y: core.y + (area.height / 2 - corePoint.y) / low
+                };
+                clusterBoxes = {};
+                best.forEach(({ bubble, x, y }, index) => {
+                    clusterBoxes[bubble.category] = {
+                        x: core.x + (x - corePoint.x) / low - bubble.radius,
+                        y: core.y + (y - corePoint.y) / low - bubble.radius,
+                        w: bubble.radius * 2,
+                        h: bubble.radius * 2,
+                        slots: bubble.slots,
                         phase: index * 1.15
                     };
                 });
-                graphSize.width = layoutWidth;
-                graphSize.height = layoutHeight;
-                pan.style.width = `${graphSize.width}px`;
-                pan.style.height = `${graphSize.height}px`;
                 svg.setAttribute('viewBox', `0 0 ${graphSize.width} ${graphSize.height}`);
-                if (searchCore) {
-                    searchCore.style.left = `${core.x}px`;
-                    searchCore.style.top = `${core.y}px`;
-                }
-            }
-
-            function extractSummary(text, path) {
-                const stripped = String(text || '')
-                    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-                    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-                    .replace(/<[^>]+>/g, ' ')
-                    .replace(/&[a-z]+;/gi, ' ')
-                    .replace(/\s+/g, ' ')
-                    .trim();
-                const fromMeta = stripped.match(/description\s*[:=]\s*([^.;]{1,140})/i);
-                if (fromMeta && fromMeta[1]) return fromMeta[1].trim();
-                const firstSentence = stripped.split(/[.!?\n]/).find(Boolean);
-                if (firstSentence) {
-                    return firstSentence.slice(0, 180).trim();
-                }
-                return `${inferTitle(path)} steht als Inhalt im Repository bereit.`;
-            }
-
-            function resolveRelativePath(fromPath, target) {
-                if (!target || /^(https?:|mailto:|tel:|javascript:|#)/i.test(target)) return null;
-                const withoutQuery = target.split('?')[0].split('#')[0].replace(/^\.\//, '');
-                if (!withoutQuery) return null;
-                const fromDir = fromPath.split('/').slice(0, -1).join('/');
-                const normalized = withoutQuery.replace(/\\/g, '/');
-                const full = normalized.startsWith('/') ? normalized.replace(/^\//, '') : `${fromDir ? `${fromDir}/` : ''}${normalized}`;
-                const parts = full.split('/').filter(Boolean);
-                const stack = [];
-                for (const part of parts) {
-                    if (part === '.') continue;
-                    if (part === '..') stack.pop();
-                    else stack.push(part);
-                }
-                return stack.join('/');
-            }
-
-            function extractLocalLinks(text) {
-                if (!text) return [];
-                const matches = [...text.matchAll(/(?:href|src)=["']([^"']+)["']/gi)].map((m) => m[1]);
-                return matches.filter((link) => !/^(https?:|mailto:|tel:|javascript:|#)/i.test(link));
             }
 
             function nodeCategory(node) {
-                const text = normalize(`${node.kind} ${node.title} ${node.path}`);
-                const kind = normalize(node.kind);
-                if (kind === 'publikation') return 'references';
-                if (kind === 'projekt') return 'projects';
-                if (kind === 'automatentheorie') return 'automata';
-                if (kind === 'tool') return 'tools';
-                if (kind === 'guide') return 'guides';
-                if (kind === 'digitales arbeitsblatt') return 'worksheets';
-                if (text.includes('digital-worksheets') || text.includes('jena_historicaljobs') || text.includes('jena_historicalmap')) return 'worksheets';
-                if (text.includes('referenz') || text.includes('jenacraft') || text.includes('gothacraft') || text.includes('publication') || text.includes('publikation') || text.includes('minecraft in der lehre')) return 'references';
-                if (text.includes('automatencourse') || text.includes('titrainer/automaten') || text.includes('titrainer/rote-boxen') || text.includes('chomsky') || text.includes('berechenbarkeit') || text.includes('dfa') || text.includes('nfa') || text.includes('pda') || text.includes('turingmaschine')) return 'automata';
-                if (text.includes('infopedia') || text.includes('algodat') || text.includes('algorithm') || text.includes('sort') || text.includes('heap') || text.includes('baum') || text.includes('graph')) return 'algodat';
-                if (text.includes('guide')) return 'guides';
-                if (text.includes('dab naturerlebniszentrum') || text.includes('der jenaer wald') || text.includes('naturerlebniszentrum')) return 'worksheets';
-                if (text.includes('tool') || text.includes('generator') || text.includes('maker') || text.includes('viewer') || text.includes('qrgenerator') || text.includes('automata') || text.includes('visualiser') || text.includes('planner') || text.includes('notebook')) return 'tools';
-                if (text.includes('alltagslabor') || text.includes('scrum') || text.includes('mysql') || text.includes('pnp') || text.includes('holo')) return 'projects';
-                return 'pages';
-            }
-
-            function nodeSubgroup(node) {
-                const text = normalize(`${node.title} ${node.path} ${node.summary}`);
-                if (text.includes('algodat') || text.includes('datenstruktur') || text.includes('sort') || text.includes('heap') || text.includes('baum')) return 'algodat';
-                if (text.includes('automata') || text.includes('automat') || text.includes('turing') || text.includes('formale')) return 'automata';
-                if (text.includes('jena') || text.includes('gotha') || text.includes('minecraft') || text.includes('heritage') || text.includes('kumbra') || text.includes('urban history') || text.includes('lindenring') || text.includes('nara') || text.includes('heidelberg') || text.includes('zeitschrift') || text.includes('archiv')) return 'heritage';
-                if (text.includes('generator') || text.includes('maker') || text.includes('viewer') || text.includes('visualiser')) return 'creator-tools';
-                if (text.includes('schule') || text.includes('school') || text.includes('arbeitsblatt') || text.includes('lehre')) return 'education';
-                if (text.includes('guide') || text.includes('kurs')) return 'learning';
-                return nodeCategory(node);
+                return node.category;
             }
 
             function nodeTags(node) {
-                const text = normalize(`${node.kind} ${node.title} ${node.path} ${node.summary}`);
+                const text = normalize(`${node.title} ${node.path} ${node.summary}`);
                 const category = nodeCategory(node);
-                const tags = new Set([category, categoryLabel(category), node.kind, node.title, node.path]);
+                const tags = new Set([category, categoryLabel(category), ...(node.tags || [])]);
                 if (category === 'references') tags.add('referenz').add('publikation').add('literatur');
                 if (category === 'projects') tags.add('projekt');
                 if (category === 'tools') tags.add('tool');
@@ -879,27 +1101,18 @@
                 return t(`pages.home.clusters.${category}`, fallback);
             }
 
-            function graphPosition(node, index, groupIndex, groupSize) {
-                const category = nodeCategory(node);
-                const box = clusterBoxes[category];
-                if (!box) return { x: -1000, y: -1000 };
-                const padX = Math.min(126, Math.max(94, box.w * 0.13));
-                const padY = Math.min(104, Math.max(82, box.h * 0.17));
-                const innerW = Math.max(160, box.w - padX * 2);
-                const innerH = Math.max(130, box.h - padY * 2);
-                const cols = Math.max(1, Math.min(6, groupSize, Math.ceil(Math.sqrt(groupSize * 1.5))));
-                const rows = Math.max(1, Math.ceil(groupSize / cols));
-                const col = groupIndex % cols;
-                const row = Math.floor(groupIndex / cols);
-                const nodesInRow = Math.min(cols, groupSize - row * cols);
-                const yRatio = rows === 1 ? 0 : -0.62 + (1.24 * row / (rows - 1));
-                const ellipseHalfWidth = Math.max(72, (innerW / 2) * Math.sqrt(Math.max(0.16, 1 - yRatio ** 2)));
-                const xRatio = nodesInRow === 1 ? 0 : -1 + (2 * col / (nodesInRow - 1));
-                const x = box.x + box.w / 2 + ellipseHalfWidth * xRatio;
-                const y = box.y + box.h / 2 + (innerH / 2) * yRatio;
+            function graphPosition(node, groupIndex, groupSize) {
+                const box = clusterBoxes[nodeCategory(node)];
+                const slot = box?.slots[groupIndex];
+                if (!slot) return { x: -1000, y: -1000, dotX: 0, dotY: 0 };
+                // Overview dots follow a sunflower pattern and unfold into the rows when zooming in.
+                const reach = box.w / 2 * 0.74 * Math.sqrt((groupIndex + 0.5) / groupSize);
+                const turn = groupIndex * 2.39996;
                 return {
-                    x: Math.max(box.x + padX, Math.min(box.x + box.w - padX, x)),
-                    y: Math.max(box.y + padY, Math.min(box.y + box.h - padY, y))
+                    x: box.x + box.w / 2 + slot.x,
+                    y: box.y + box.h / 2 + slot.y,
+                    dotX: Math.cos(turn) * reach - slot.x,
+                    dotY: Math.sin(turn) * reach - slot.y
                 };
             }
 
@@ -913,18 +1126,6 @@
                     return `https://github.com/${repo.owner}/${repo.repo}/blob/${repo.branch}/${pathPart}${hash}`;
                 }
                 return `${pathPart}${hash}`;
-            }
-
-            function shouldKeepRepoFile(path) {
-                const normalized = path.replace(/\\/g, '/');
-                if (normalized === 'index.html') return false;
-                if (normalized === 'README.md') return false;
-                if (normalized === 'src/projekte.html' || normalized === 'src/Referenzen.html' || normalized === 'src/kontakt.html' || normalized === 'src/informatikstudium.html') return false;
-                if (normalized.startsWith('src/modules/DAB_naturerlebniszentrum/') && normalized !== 'src/modules/DAB_naturerlebniszentrum/index.html') return false;
-                if (normalized.startsWith('src/modules/AlltagsLabor/') && normalized !== 'src/modules/AlltagsLabor/index.html') return false;
-                if (normalized.startsWith('src/modules/scrum4school/') && normalized !== 'src/modules/scrum4school/index.html') return false;
-                if (/\.(md|txt)$/i.test(normalized) && !normalized.startsWith('src/guides/')) return false;
-                return true;
             }
 
             function navigateToNode(id) {
@@ -962,7 +1163,6 @@
                     }));
                 }
                 renderLearningPaths();
-                renderCollections();
                 exploreDock.hidden = !picks.length;
             }
 
@@ -999,26 +1199,6 @@
                 }));
             }
 
-            function renderCollections() {
-                if (!exploreCollections) return;
-                const definitions = [
-                    { filter: 'studium', label: 'pages.home.explore.collectionStudy', fallback: 'Lehramt & Studium' },
-                    { filter: 'informatikgeschichte', label: 'pages.home.explore.collectionHistory', fallback: 'Digital Humanities & Geschichte' },
-                    { filter: 'tool', label: 'pages.home.explore.collectionPractice', fallback: 'Lernen durch Ausprobieren' }
-                ];
-                exploreCollections.innerHTML = definitions.map((collection) => {
-                    const count = nodes.filter((node) => nodeTags(node).some((tag) => normalize(tag).includes(collection.filter))).length;
-                    return `<button type="button" data-collection="${collection.filter}"><strong>${escapeHtml(t(collection.label, collection.fallback))}</strong><span>${count}</span></button>`;
-                }).join('');
-                exploreCollections.querySelectorAll('button[data-collection]').forEach((button) => button.addEventListener('click', () => {
-                    activeFilters.clear();
-                    activeFilters.add(button.dataset.collection);
-                    searchInput.value = '';
-                    renderGraph();
-                    stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }));
-            }
-
             async function loadChangelog() {
                 if (!exploreChangelogList) return;
                 try {
@@ -1034,59 +1214,15 @@
 
             function filteredNodes(query = '') {
                 const q = normalize(query).trim();
-                const tagQuery = normalize(tagSearch.value).trim();
-                const filters = [...activeFilters].map(normalize);
                 const matches = nodes.filter((node) => {
                     if (nodeCategory(node) === 'pages') return false;
                     const tags = nodeTags(node);
-                    const haystack = normalize(`${node.title} ${node.path} ${node.summary} ${node.kind} ${tags.join(' ')}`);
+                    const haystack = normalize(`${node.title} ${node.path} ${node.summary} ${tags.join(' ')}`);
                     if (q && !haystack.includes(q)) return false;
-                    if (tagQuery && !haystack.includes(tagQuery)) return false;
-                    if (filters.length && !filters.every((filter) => tags.some((tag) => tag === filter || tag.includes(filter)))) return false;
                     return true;
                 });
                 return matches;
             }
-
-            function nodeEdgePoint(fromPos, toPos, node) {
-                const dx = toPos.x - fromPos.x;
-                const dy = toPos.y - fromPos.y;
-                const distance = Math.hypot(dx, dy);
-                if (!distance) return fromPos;
-                const titleLength = String(node?.title || '').length;
-                const rx = Math.max(42, Math.min(92, titleLength * 3.4 + 22));
-                const ry = titleLength > 22 ? 18 : 14;
-                const scale = 1 / Math.sqrt(((dx / distance) ** 2) / (rx ** 2) + ((dy / distance) ** 2) / (ry ** 2));
-                return {
-                    x: fromPos.x + (dx / distance) * scale,
-                    y: fromPos.y + (dy / distance) * scale
-                };
-            }
-
-            function syncFilterButtons() {
-                filterChips.querySelectorAll('button[data-filter]').forEach((button) => {
-                    button.classList.toggle('active', activeFilters.has(button.dataset.filter));
-                });
-            }
-
-            function setFilterPanelOpen(open) {
-                if (!filterPanel || !filterToggle) return;
-                stage.classList.toggle('is-filter-open', open);
-                filterToggle.setAttribute('aria-expanded', String(open));
-                if (open) tagSearch.focus({ preventScroll: true });
-            }
-
-            filterToggle?.addEventListener('click', () => {
-                setFilterPanelOpen(!stage.classList.contains('is-filter-open'));
-            });
-
-            stage.addEventListener('click', (event) => {
-                if (event.target === stage && stage.classList.contains('is-filter-open')) setFilterPanelOpen(false);
-            });
-
-            window.addEventListener('resize', () => {
-                if (window.innerWidth > 680) setFilterPanelOpen(false);
-            });
 
             const reduceGraphMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
             let parallaxFrame = 0;
@@ -1135,39 +1271,50 @@
                     groups.set(category, group);
                 });
                 const positions = new Map();
-                nodes.forEach((node, index) => {
+                nodes.forEach((node) => {
                     if (nodeCategory(node) === 'pages') return;
                     const group = groups.get(nodeCategory(node)) || [node];
-                    positions.set(node.id, graphPosition(node, index, group.indexOf(node), group.length));
+                    positions.set(node.id, graphPosition(node, group.indexOf(node), group.length));
                 });
 
+                const core = { x: graphSize.width / 2, y: graphSize.height / 2 };
                 Object.entries(clusterBoxes).forEach(([category, box]) => {
-                    if (!list.some((node) => nodeCategory(node) === category)) return;
-                    const halo = document.createElement('div');
-                    halo.className = `knowledge-cluster ${category}`;
-                    halo.style.left = `${box.x}px`;
-                    halo.style.top = `${box.y}px`;
-                    halo.style.width = `${box.w}px`;
-                    halo.style.height = `${box.h}px`;
-                    halo.style.borderRadius = box.radius || '32px';
-                    halo.style.setProperty('--orbit-phase', `${box.phase || 0}s`);
-                    halo.style.setProperty('--orbit-delay', `${-(box.phase || 0)}s`);
-                    halo.innerHTML = `<span>${escapeHtml(categoryLabel(category))}</span>`;
-                    clustersHost.appendChild(halo);
+                    const total = groups.get(category)?.length || 0;
+                    const visible = list.filter((node) => nodeCategory(node) === category).length;
+                    const state = `${category}${visible ? '' : ' is-dim'}`;
+                    const center = { x: box.x + box.w / 2, y: box.y + box.h / 2 };
+
+                    const link = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    const bendX = (core.x + center.x) / 2 - (center.y - core.y) * 0.16;
+                    const bendY = (core.y + center.y) / 2 + (center.x - core.x) * 0.16;
+                    link.setAttribute('class', `knowledge-link ${state}`);
+                    link.setAttribute('d', `M${core.x} ${core.y}Q${bendX} ${bendY} ${center.x} ${center.y}`);
+                    svg.appendChild(link);
+
+                    const bubble = document.createElement('button');
+                    bubble.type = 'button';
+                    bubble.className = `knowledge-cluster ${state}`;
+                    bubble.dataset.cluster = category;
+                    bubble.style.left = `${box.x}px`;
+                    bubble.style.top = `${box.y}px`;
+                    bubble.style.width = `${box.w}px`;
+                    bubble.style.height = `${box.h}px`;
+                    bubble.style.setProperty('--orbit-delay', `${-box.phase}s`);
+                    bubble.innerHTML = `<span class="knowledge-cluster__label">${escapeHtml(categoryLabel(category))} <b>${visible === total ? total : `${visible}/${total}`}</b></span>`;
+                    clustersHost.appendChild(bubble);
                 });
 
-                // The start-page knowledge map is clustered by proximity; edges are intentionally hidden.
-
-                list.forEach((node, index) => {
-                    const position = positions.get(node.id) || graphPosition(node, index, index, list.length);
+                list.forEach((node) => {
+                    const position = positions.get(node.id);
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     const bookmarked = bookmarkedIds().has(node.id);
-                    btn.className = `graph-node ${node.kind.toLowerCase()} ${nodeCategory(node)}${selectedId === node.id ? ' active' : ''}${bookmarked ? ' is-bookmarked' : ''}`;
+                    btn.className = `graph-node ${nodeCategory(node)}${selectedId === node.id ? ' active' : ''}${bookmarked ? ' is-bookmarked' : ''}`;
                     btn.style.left = `${position.x}px`;
                     btn.style.top = `${position.y}px`;
-                    btn.textContent = node.title;
-                    btn.title = nodeUrl(node) || node.title;
+                    btn.style.setProperty('--dot-x', `${position.dotX}px`);
+                    btn.style.setProperty('--dot-y', `${position.dotY}px`);
+                    btn.innerHTML = `<span>${escapeHtml(node.title)}</span>`;
                     btn.dataset.id = node.id;
                     btn.dataset.category = nodeCategory(node);
                     btn.dataset.summary = node.summary || node.path;
@@ -1180,7 +1327,6 @@
                 });
 
                 renderSuggestions(query);
-                syncFilterButtons();
                 renderSearchHistory();
                 renderExplore();
             }
@@ -1197,15 +1343,10 @@
             function focusGraphNode(node) {
                 if (!node) return;
                 const group = nodes.filter((entry) => nodeCategory(entry) === nodeCategory(node));
-                const position = graphPosition(node, nodes.indexOf(node), Math.max(0, group.indexOf(node)), group.length);
-                const scale = Math.max(view.scale, .68);
+                const position = graphPosition(node, Math.max(0, group.indexOf(node)), group.length);
                 selectedId = node.id;
                 searchInput.value = '';
-                setView({
-                    scale,
-                    x: (graphSize.width / 2 - position.x) * scale,
-                    y: (graphSize.height / 2 - position.y) * scale
-                });
+                centerOn(position.x, position.y, Math.max(view.scale, .68));
                 renderGraph();
                 stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
@@ -1225,291 +1366,204 @@
                 }
             });
 
-            filterChips.addEventListener('click', (event) => {
-                const button = event.target.closest('button[data-filter]');
-                if (!button) return;
-                const filter = button.dataset.filter;
-                if (activeFilters.has(filter)) activeFilters.delete(filter);
-                else activeFilters.add(filter);
-                renderGraph(searchInput.value);
-            });
-
-            tagSearch.addEventListener('input', () => {
-                renderGraph(searchInput.value);
-            });
-
-            tagSearch.addEventListener('keydown', (event) => {
-                if (event.key !== 'Enter') return;
-                const first = filteredNodes(searchInput.value)[0];
-                if (first) navigateToNode(first.id);
-            });
-
-            filterReset.addEventListener('click', () => {
-                activeFilters.clear();
-                tagSearch.value = '';
-                renderGraph(searchInput.value);
-            });
-
             exploreRandom?.addEventListener('click', () => {
                 const available = nodes.filter((node) => nodeCategory(node) !== 'pages' && nodeUrl(node));
                 const node = available[Math.floor(Math.random() * available.length)];
                 if (node) focusGraphNode(node);
             });
 
-            stage.addEventListener('wheel', (event) => {
-                event.preventDefault();
-                zoomGraph(event.deltaY < 0 ? 1.12 : 0.88, event.clientX - stage.getBoundingClientRect().left, event.clientY - stage.getBoundingClientRect().top);
-            }, { passive: false });
+            // The map only captures wheel and drag gestures after an explicit click, so page scrolling stays free.
+            const CONTROLS = '.search-core, .knowledge-zoom-tools, .knowledge-done';
+            const pointers = new Map();
+            let mapActive = false;
+            let dragged = false;
+            let press = null;
+            let pinchDistance = 0;
 
-            stage.addEventListener('pointerdown', (event) => {
-                stage.focus({ preventScroll: true });
-                if (event.button !== 0 || event.target.closest('.graph-node, .search-core, .knowledge-zoom-tools, .knowledge-filter-panel, a, input, button')) return;
-                const pendingTouch = event.pointerType === 'touch' || window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-                drag = { id: event.pointerId, x: event.clientX, y: event.clientY, baseX: view.x, baseY: view.y, pendingTouch };
-                if (!pendingTouch) stage.setPointerCapture(event.pointerId);
-            });
-
-            stage.addEventListener('pointermove', (event) => {
-                if (!drag || drag.id !== event.pointerId) return;
-                const dx = event.clientX - drag.x;
-                const dy = event.clientY - drag.y;
-                if (drag.pendingTouch) {
-                    const absX = Math.abs(dx);
-                    const absY = Math.abs(dy);
-                    if (absY > Math.max(12, absX * 1.15)) {
-                        drag = null;
-                        return;
-                    }
-                    if (absX < 8 && absY < 8) return;
-                    drag.pendingTouch = false;
-                    stage.setPointerCapture(event.pointerId);
-                }
-                setView({
-                    x: drag.baseX + dx,
-                    y: drag.baseY + dy,
-                    scale: view.scale
-                });
-            });
-
-            stage.addEventListener('pointerup', (event) => {
-                if (drag && drag.id === event.pointerId) drag = null;
-            });
-
-            stage.addEventListener('pointercancel', () => {
-                drag = null;
-            });
-
-            zoomOut?.addEventListener('click', () => zoomGraph(0.86));
-            zoomIn?.addEventListener('click', () => zoomGraph(1.16));
-            resetView?.addEventListener('click', resetGraphView);
-
-            async function loadInfopediaEntries() {
-                try {
-                    const raw = await fetchText('https://datenflix007.github.io/tools/AlgoDatCourse/infopedia.html');
-                    const match = raw.match(/const entries\s*=\s*(\[[\s\S]*?\]);/);
-                    if (!match) return [];
-                    const parsed = new Function('return ' + match[1])();
-                    return parsed.map((entry) => ({
-                        id: `infopedia-${entry.id}`,
-                        path: `https://datenflix007.github.io/tools/AlgoDatCourse/infopedia.html#${entry.id}`,
-                        title: entry.title,
-                        kind: 'Infopedia',
-                        summary: entry.explanation?.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() || entry.definition?.replace(/<[^>]+>/g, ' ').slice(0, 140),
-                        source: 'Infopedia',
-                        links: entry.links || [],
-                        related: entry.related || []
-                    }));
-                } catch (error) {
-                    return [];
+            function setMapActive(active) {
+                mapActive = active;
+                stage.classList.toggle('is-interactive', active);
+                if (!active) {
+                    drag = null;
+                    pointers.clear();
+                    stage.classList.remove('is-dragging');
                 }
             }
 
-            async function loadGraph() {
-                status.textContent = t('pages.home.loading', 'Lade Wissensgraph aus dem Repository …');
-                try {
-                    const treeResponse = await fetch(`https://api.github.com/repos/${repo.owner}/${repo.repo}/git/trees/${repo.branch}?recursive=1`);
-                    if (!treeResponse.ok) throw new Error('GitHub API nicht erreichbar');
-                    const treeData = await treeResponse.json();
-                    const files = Array.isArray(treeData.tree) ? treeData.tree.filter((entry) => entry.type === 'blob' && /\.(html|md|txt)$/i.test(entry.path)) : [];
-                    const relevantFiles = files.filter((entry) => !entry.path.startsWith('media/') && !entry.path.startsWith('fonts/') && !entry.path.startsWith('script') && !entry.path.startsWith('Editor/') && shouldKeepRepoFile(entry.path));
+            stage.addEventListener('wheel', (event) => {
+                if (event.target.closest('.search-core')) return;
+                if (!mapActive) {
+                    mapHint?.classList.add('is-nudged');
+                    return;
+                }
+                event.preventDefault();
+                const rect = stage.getBoundingClientRect();
+                const delta = Math.max(-120, Math.min(120, event.deltaY * (event.deltaMode === 1 ? 16 : 1)));
+                zoomGraph(Math.exp(-delta * 0.0016), event.clientX - rect.left, event.clientY - rect.top);
+            }, { passive: false });
 
-                    const infopediaEntries = await loadInfopediaEntries();
-                    infopediaEntries.forEach((entry) => {
-                        nodes.push(entry);
-                        nodeMap.set(entry.path, entry);
-                    });
+            mapHint?.addEventListener('animationend', () => mapHint.classList.remove('is-nudged'));
 
-                    [
-                        ['project-alltagslabor', 'Alltagslabor', 'Projekt', 'Projekt aus Digitales Lehren und Lernen in der Werkstattschule Jena.', 'https://datenflix007.github.io/tools/AlltagsLabor/'],
-                        ['project-edsp', 'EDSp', 'Projekt', 'Einsatz-Leit-Software als Projektarbeit.', 'https://github.com/Datenflix007/EinsatzDisponierungSoftware'],
-                        ['project-lautstaerke-visualisierung', 'Lautstärke-Visualisierung', 'Projekt', 'Unity-Projekt zur Visualisierung von Lautstärke.', 'src/projekte.html'],
-                        ['project-lues', 'LÜS', 'Projekt', 'Lernstands-Überprüfungs-Software.', 'https://github.com/Datenflix007/L-S/tree/main'],
-                        ['tool-datastructurelab', 'DatastructureLab', 'Tool', 'Interaktives Labor zum Erstellen, Visualisieren und Ausprobieren zentraler Datenstrukturen.', 'https://datenflix007.github.io/tools/AlgoDatCourse/DatastructureLab.html'],
-                        ['tool-algodat-kurs', 'AlgoDat-Kurs', 'Tool', 'Interaktiver Kurs zu Algorithmen, Datenstrukturen, Laufzeitanalyse und Sortierverfahren.', 'https://datenflix007.github.io/tools/AlgoDatCourse/'],
-                        ['tool-ti-trainer', 'TI-Trainer', 'Tool', 'Interaktive Lernumgebung zu Automaten, Algorithmen und Datenstrukturen.', 'https://datenflix007.github.io/tools/titrainer/'],
-                        ['tool-algorithmplanner', 'AlgorithmPlanner', 'Tool', 'Visueller Baukasten zum Modellieren von Programmabläufen, Struktogrammen, Flussdiagrammen und UML.', 'https://datenflix007.github.io/tools/AlgorithmPlanner/'],
-                        ['tool-hologramm-history', 'Hologramm-History', 'Tool', 'Webanwendung für Fragen an historische Persönlichkeiten.', 'https://github.com/Datenflix007/holo-history'],
-                        ['tool-ub-heidelberg-author-tracker', 'UB Heidelberg Author Tracker', 'Tool', 'Lokaler Collector fuer Autorenindizes historischer Zeitschriften aus UB Heidelberg/DWork und ThULB/journals@UrMEL.', 'https://github.com/Datenflix007/UBHeidelbergAuthorTracker'],
-                        ['tool-author-publication-tracker', 'Author Publication Tracker', 'Tool', 'Lokale Python-/Svelte-Anwendung fuer quellenkritische Veroeffentlichungsverzeichnisse frei eingegebener Autorinnen und Autoren.', 'https://github.com/Datenflix007/AuthorPublicationTracker'],
-                        ['tool-nara-trace', 'NARA-Trace', 'Tool', 'Lokales Forschungswerkzeug fuer quellennahe Personensuche im National Archives Catalog der NARA.', 'https://github.com/Datenflix007/NARA-Trace'],
-                        ['tool-markdown-generator', 'Markdown-Generator', 'Tool', 'Webanwendung zum Erzeugen von Markdown-Dateien.', 'https://datenflix007.github.io/tools/markdownGenerator/'],
-                        ['tool-paper-maker', 'Paper-Maker', 'Tool', 'Browser-Editor fuer Hausarbeiten mit A4-Layout, Inhaltsverzeichnis, Zeichenzaehler, Fussnoten, Literaturverwaltung, LaTeX-Import und PDF-/ZIP-Export.', 'https://datenflix007.github.io/tools/PaperMaker/'],
-                        ['tool-manuskript-maker', 'Manuskript-Maker', 'Tool', 'Tool zum Erstellen und Bearbeiten von Manuskripten.', 'https://datenflix007.github.io/tools/manuscriptMaker/'],
-                        ['tool-meme-maker', 'Meme-Maker', 'Tool', 'Tool zum Erstellen von Memes.', 'https://datenflix007.github.io/tools/memeMaker/'],
-                        ['tool-kunstwerk', 'KunstWerk', 'Tool', 'Photoshop-aehnliches Browser-Tool fuer Bildbearbeitung mit Auswahl, Zuschnitt, Verpixelung, Magic Pen, Hintergrundentfernung, Korrekturen und Filtern.', 'https://datenflix007.github.io/tools/KunstWerk/'],
-                        ['tool-mysql-trainee-ground', 'MySQL-Trainee-Ground', 'Tool', 'Docker-Umgebung zum Lernen und Vertiefen von SQL-Kenntnissen.', 'https://github.com/Datenflix007/MySQL_TraineeGround'],
-                        ['tool-mywebhub', 'MyWebHub', 'Tool', 'Startseite für den Webbrowser mit lokal gespeicherten Daten.', 'src/projekte.html'],
-                        ['tool-jena-tram-board', 'JenaTramBoard', 'Tool', 'Kompakter Abfahrtsmonitor für Jenaer Straßenbahnen mit lokaler Web-UI und Desktop-Fenster.', 'https://github.com/Datenflix007/JenaTramBoard'],
-                        ['tool-regie-wall', 'Regie Wall', 'Tool', 'Regie- und Monitorwand zum Anordnen mehrerer Websites, Login-Seiten, YouTube- oder HLS-Streams und lokaler Quellen.', 'https://datenflix007.github.io/tools/regie/index(1).html'],
-                        ['tool-ocr-extractor', 'OCR-Extractor', 'Tool', 'Werkzeug zur Texterkennung und Dokumentenauswertung.', 'https://github.com/Datenflix007/OCR-Extractor'],
-                        ['tool-qr-generator', 'QR-Generator', 'Tool', 'Webanwendung zum Generieren angepasster QR-Codes.', 'https://datenflix007.github.io/tools/qrgenerator/'],
-                        ['tool-scrum-4-school', 'Scrum 4 School', 'Tool', 'Webanwendung zum strukturierten Arbeiten im Schulkontext.', 'https://datenflix007.github.io/tools/scrum4school/'],
-                        ['tool-school-notebook', 'School-Notebook', 'Tool', 'Webanwendung mit IDE und Konsole für eine Python-nachempfundene Sprache.', 'https://datenflix007.github.io/tools/SchoolNotebook/'],
-                        ['tool-zotero-docker-github', 'Zotero x Docker x Github', 'Tool', 'Setup zur Synchronisation von Zotero über selbst gehosteten WebDAV.', 'https://github.com/Datenflix007/zotero-webdav-GithubViaDocker'],
-                        ['tool-tivisualizer', 'TIVisualizer', 'Tool', 'Webanwendung zur Visualisierung der Von-Neumann-Architektur.', 'https://datenflix007.github.io/tools/tivisualiser/'],
-                        ['tool-automatalab', 'AutomataLab', 'Tool', 'Werkzeug zum Konstruieren, Simulieren und Transformieren endlicher Automaten, Kellerautomaten und Turingmaschinen.', 'https://datenflix007.github.io/tools/AutomataLab/'],
-                        ['guide-informatikgeschichte', 'Informatikgeschichte', 'Guide', 'Themenbereich mit zweispurigem Zeitstrahl zu Erfolgen der theoretischen und praktischen Informatik.', 'https://datenflix007.github.io/guides/informatikgeschichte.html'],
-                        ['tool-lambda-calculus-lab', 'Lambda-Kalkuel Labor', 'Tool', 'Interaktives Labor zu Alonzo Church: Lambda-Terme eingeben, Beta-Reduktion ueben und Normalformen pruefen.', 'https://datenflix007.github.io/guides/Informatikgeschichte/lambda-calculus/'],
-                        ['tool-analytical-engine-emulator', 'Babbage Analytical Engine Emulator', 'Tool', 'Didaktischer Browser-Emulator zu Store, Mill, Operation Cards, Variable Cards, Schleifen und Druckerausgabe.', 'https://datenflix007.github.io/guides/Informatikgeschichte/analytical-engine/'],
-                        ['tool-z3-emulator', 'Z3 Emulator', 'Tool', 'Didaktischer Browser-Emulator zu Konrad Zuses Z3: Programmstreifen lesen, Speicherworte laden, Register und Gleitkommaoperationen Schritt fuer Schritt verfolgen.', 'https://datenflix007.github.io/guides/Informatikgeschichte/z3-emulator/'],
-                        ['tool-informatikgeschichte-emulator-lab', 'Informatikgeschichte Emulator-Lab', 'Tool', 'Sammlung echter Mini-Emulatoren zu ELIZA, Turingmaschine, Relaislogik, BASIC, RSA, DNS, MapReduce und weiteren Zeitstrahl-Meilensteinen.', 'https://datenflix007.github.io/guides/Informatikgeschichte/emulator-lab/'],
-                        ['tool-a0-compiler-emulator', 'A-0 Compiler Emulator', 'Tool', 'Didaktischer Browser-Emulator zum A-0 System Compiler: erst Compilerwerkzeug bauen, dann Abstraktionsebene fuer spaetere Hochsprachen nachvollziehen.', 'https://datenflix007.github.io/guides/Informatikgeschichte/a0-compiler/'],
-                        ['tool-eniac-emulator', 'ENIAC Emulator', 'Tool', 'Didaktischer Browser-Emulator zu ENIAC: Patch-Deck, 20 dezimale Akkumulatoren, Konstantensender, Impulsleitungen und Punched-Card-Ausgabe.', 'https://datenflix007.github.io/guides/Informatikgeschichte/eniac-emulator/'],
-                        ['guide-programm-exe', 'Programm.exe erstellen', 'Guide', 'Guide zum Erzeugen startbarer Windows-EXE-Dateien aus Python-, Java-, C#-, Node.js-, Go- und Rust-Projekten.', 'https://datenflix007.github.io/guides/exe/programm-exe-erstellen.html'],
-                        ['guide-installer', 'Installer Guide', 'Guide', 'Guide zu Setup.exe, CLI-Installern, Tkinter-Installer-UI, Startmen&uuml;, Desktop-Verkn&uuml;pfung, Icons sowie Java- und Python-Packaging.', 'https://datenflix007.github.io/guides/installer/installer-guide.html'],
-                        ['automata-course', 'Automaten & Berechenbarkeit', 'Automatentheorie', 'Kursseite zu Automatenmodellen, Sprachklassen und Berechenbarkeit.', 'https://datenflix007.github.io/tools/titrainer/automaten.html'],
-                        ['automata-vorwort', 'Vorwort: Zwei Ordnungen', 'Automatentheorie', 'Einordnung von Chomsky-Hierarchie und Berechenbarkeit als zwei Perspektiven.', 'https://datenflix007.github.io/tools/titrainer/automaten.html#vorwort'],
-                        ['automata-chomsky', '1. Chomsky-Hierarchie', 'Automatentheorie', 'Sprachklassen von regulär über kontextfrei und kontextsensitiv bis rekursiv aufzählbar.', 'https://datenflix007.github.io/tools/titrainer/automaten.html#chomsky'],
-                        ['automata-berechenbarkeit', '2. Berechenbarkeit (REC/RE)', 'Automatentheorie', 'Unterscheidung zwischen entscheidbaren und semi-entscheidbaren Sprachen.', 'https://datenflix007.github.io/tools/titrainer/automaten.html#berechenbarkeit'],
-                        ['automata-dfa', '3. DFA', 'Automatentheorie', 'Deterministische endliche Automaten und reguläre Sprachen.', 'https://datenflix007.github.io/tools/titrainer/automaten.html#dfa'],
-                        ['automata-nfa', '4. NFA', 'Automatentheorie', 'Nichtdeterministische endliche Automaten und Potenzmengenkonstruktion.', 'https://datenflix007.github.io/tools/titrainer/automaten.html#nfa'],
-                        ['automata-pda', '5. PDA', 'Automatentheorie', 'Kellerautomaten als Automatenmodell mit Stack.', 'https://datenflix007.github.io/tools/titrainer/automaten.html#pda'],
-                        ['automata-tm', '6. Turingmaschine', 'Automatentheorie', 'Turingmaschinen als Standardmodell der Berechenbarkeit.', 'https://datenflix007.github.io/tools/titrainer/automaten.html#tm'],
-                        ['automata-beweise', 'Beweise', 'Automatentheorie', 'Beweisskizzen im Automatenkurs, unter anderem NFA zu DFA und Pumping Lemma.', 'https://datenflix007.github.io/tools/titrainer/automaten.html#beweise'],
-                        ['automata-wortlaut', 'Wortlaut-Sammlung', 'Automatentheorie', 'Sammlung der Definitionen, Beispiele, Lemmata und Sätze aus dem Automatenkurs.', 'https://datenflix007.github.io/tools/titrainer/rote-boxen.html'],
-                        ['reference-poster-wenn-zeit', 'Wenn Zeit Leben rettet', 'Publikation', 'Wissenschaftliches Poster und Poster Viewer zur Digitalisierung in der präklinischen Notfallmedizin.', 'https://datenflix007.github.io/guides/WennZeit%C3%9CberLebenEntscheidet/poster-viewer.html'],
-                        ['publication-jenacraft', 'JenaCraft', 'Publikation', 'Publikation eines Lehrkonzeptes: Die Stadt der Zukunft.', 'src/Referenzen.html#jenacraft'],
-                        ['publication-gothacraft', 'GothaCraft', 'Publikation', 'Publikation eines Lehrkonzeptes: Die Stadt der Zukunft.', 'src/Referenzen.html#gothacraft'],
-                        ['paper-lindenring', 'Am Rand der heutigen Wahrnehmung, im Zentrum des spätmittelalterlichen Konflikts', 'Publikation', 'Paper/Artikel zum Naumburger Lindenring als Schauplatz spätmittelalterlicher innerstädtischer Teilung.', 'src/Referenzen.html#paper-lindenring'],
-                        ['paper-commitment-cultural-heritage', 'Commitment to protecting cultural heritage and the environment with student-led Minecraft courses', 'Publikation', 'ADHO-Paper zu studentisch geleiteten Minecraft-Kursen für Kinder und Jugendliche.', 'src/Referenzen.html#paper-commitment-cultural-heritage'],
-                        ['paper-urban-history-minecraft-chatgpt', 'Urban history projects by university students for school pupils', 'Publikation', 'UHDL-Paper zur Nutzung von Minecraft und ChatGPT in einem humanities teaching and learning laboratory.', 'src/Referenzen.html#paper-urban-history-minecraft-chatgpt']
-                    ].forEach(([id, title, kind, summary, path]) => {
-                        if (nodes.some((node) => node.id === id)) return;
-                        const node = { id, path, title, kind, summary, source: 'manual' };
-                        nodes.push(node);
-                        nodeMap.set(path, node);
-                    });
+            stage.addEventListener('pointerdown', (event) => {
+                dragged = false;
+                press = { x: event.clientX, y: event.clientY };
+                if (!mapActive || event.button !== 0 || event.target.closest(CONTROLS)) return;
+                pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+                pinchDistance = 0;
+                drag = { id: event.pointerId, x: event.clientX, y: event.clientY, baseX: view.x, baseY: view.y };
+            });
 
-                    relevantFiles.forEach((entry) => {
-                        if (nodeMap.has(entry.path)) return;
-                        createNode(entry.path, inferTitle(entry.path), inferKind(entry.path));
-                    });
+            stage.addEventListener('pointermove', (event) => {
+                if (!mapActive || !pointers.has(event.pointerId)) return;
+                pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
 
-                    const contentFiles = relevantFiles;
-                    await Promise.all(contentFiles.map(async (entry) => {
-                        try {
-                            const text = await fetchText(entry.path);
-                            const node = nodeMap.get(entry.path);
-                            if (node) {
-                                node.summary = extractSummary(text, entry.path);
-                                node.text = text;
-                            }
-                        } catch (error) {
-                            // ignore and keep fallback summary
-                        }
-                    }));
+                if (pointers.size === 2) {
+                    const [a, b] = [...pointers.values()];
+                    const distance = Math.hypot(a.x - b.x, a.y - b.y);
+                    const rect = stage.getBoundingClientRect();
+                    if (pinchDistance) zoomGraph(distance / pinchDistance, (a.x + b.x) / 2 - rect.left, (a.y + b.y) / 2 - rect.top);
+                    pinchDistance = distance;
+                    dragged = true;
+                    return;
+                }
 
-                    [
-                        ['Abstrakter Datentyp (ADT)', 'Dictionary', 1.25],
-                        ['Abstrakter Datentyp (ADT)', 'Array und Index-Speicherbild', 1.1],
-                        ['Abstrakter Datentyp (ADT)', 'Asymptotische Laufzeit', 1.0],
-                        ['Asymptotische Laufzeit', 'Mastertheorem', 1.1],
+                if (!drag || drag.id !== event.pointerId) return;
+                const dx = event.clientX - drag.x;
+                const dy = event.clientY - drag.y;
+                if (!stage.classList.contains('is-dragging')) {
+                    if (Math.hypot(dx, dy) < 6) return;
+                    dragged = true;
+                    stage.classList.add('is-dragging');
+                    stage.setPointerCapture(event.pointerId);
+                }
+                setView({ x: drag.baseX + dx, y: drag.baseY + dy });
+            });
 
-                        ['Sortierverfahren', 'Heapsort', 1.25],
-                        ['Sortierverfahren', 'Mergesort', 1.2],
-                        ['Sortierverfahren', 'Quicksort', 1.2],
-                        ['Sortierverfahren', 'Counting Sort', 1.2],
-                        ['Counting Sort', 'Radixsort', 1.05],
-                        ['Quicksort', 'Selection / k-tes Element', 1.0],
-                        ['Mastertheorem', 'Mergesort', 0.95],
+            const endPointer = (event) => {
+                if (!pointers.delete(event.pointerId)) return;
+                pinchDistance = 0;
+                stage.classList.remove('is-dragging');
+                const [rest] = pointers;
+                drag = rest ? { id: rest[0], x: rest[1].x, y: rest[1].y, baseX: view.x, baseY: view.y } : null;
+            };
+            window.addEventListener('pointerup', endPointer);
+            window.addEventListener('pointercancel', endPointer);
 
-                        ['Array und Index-Speicherbild', 'Binärer Heap', 1.05],
-                        ['Array und Index-Speicherbild', 'Hash-Tabelle', 1.05],
-                        ['Binärer Heap', 'Heapsort', 1.1],
+            // A drag must neither open an entry nor activate the map.
+            stage.addEventListener('click', (event) => {
+                const moved = event.detail > 0 && press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6;
+                if (!(dragged || moved) || event.target.closest(CONTROLS)) return;
+                dragged = false;
+                event.stopPropagation();
+                event.preventDefault();
+            }, true);
 
-                        ['Dictionary', 'Hash-Tabelle', 1.15],
-                        ['Dictionary', 'Binärer Suchbaum', 1.15],
-                        ['Hash-Tabelle', 'Hashfunktion', 1.2],
-                        ['Hash-Tabelle', 'Hashing mit Verkettung', 1.05],
-                        ['Hash-Tabelle', 'Offene Adressierung', 1.05],
-                        ['Offene Adressierung', 'Cluster beim Hashing', 1.0],
-                        ['Offene Adressierung', 'DELETED-Markierung', 1.0],
+            stage.addEventListener('click', (event) => {
+                if (event.target.closest(CONTROLS) || event.target.closest('.graph-node')) return;
+                setMapActive(true);
+                const cluster = event.target.closest('.knowledge-cluster');
+                if (cluster && (view.scale < LABEL_SCALE || event.detail === 0)) focusCluster(cluster.dataset.cluster);
+            });
 
-                        ['Binärer Suchbaum', 'Tree-Walk / Traversierung', 1.0],
-                        ['Binärer Suchbaum', 'Rot-Schwarz-Baum', 1.2],
-                        ['Rot-Schwarz-Baum', 'Rotation', 1.1],
+            // Keyboard users reach entries directly; bring the focused one into view.
+            nodesHost.addEventListener('focusin', (event) => {
+                const button = event.target.closest('.graph-node');
+                if (!button?.matches(':focus-visible')) return;
+                centerOn(parseFloat(button.style.left), parseFloat(button.style.top), Math.max(view.scale, 0.68));
+            });
 
-                        ['Priority Queue', 'Binärer Heap', 1.15],
-                        ['Priority Queue', 'Binomialheap', 1.05],
-                        ['Priority Queue', 'Fibonacci-Heap', 1.05],
-                        ['Fibonacci-Heap', 'Decrease-Key', 1.0],
+            stage.addEventListener('keydown', (event) => {
+                if (event.target !== stage) return;
+                if (event.key === 'Enter') setMapActive(true);
+                if (!mapActive) return;
+                const step = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] }[event.key];
+                if (step) setView({ x: view.x + step[0], y: view.y + step[1] }, true);
+                else if (event.key === '+') zoomGraph(1.3, undefined, undefined, true);
+                else if (event.key === '-') zoomGraph(1 / 1.3, undefined, undefined, true);
+                else if (event.key === '0') resetGraphView(true);
+                else return;
+                event.preventDefault();
+            });
 
-                        ['Graph', 'Breitensuche (BFS)', 1.05],
-                        ['Graph', 'Tiefensuche (DFS)', 1.05],
-                        ['Graph', 'DAG', 1.05],
-                        ['DAG', 'Topological Sort', 1.15],
-                        ['Graph', 'Kürzeste Wege', 1.1],
-                        ['Kürzeste Wege', 'Relaxation', 1.0],
-                        ['Relaxation', 'Algorithmus von Dijkstra', 1.15],
-                        ['Algorithmus von Dijkstra', 'Priority Queue', 1.0],
-                        ['Graph', 'Minimaler Spannbaum', 1.1],
-                        ['Minimaler Spannbaum', 'Algorithmus von Prim', 1.15],
-                        ['Minimaler Spannbaum', 'Algorithmus von Kruskal', 1.15],
-                        ['Algorithmus von Prim', 'Priority Queue', 0.95],
-                        ['Algorithmus von Kruskal', 'Union-Find / Disjoint Set Union', 1.05],
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') setMapActive(false);
+            });
+            document.addEventListener('pointerdown', (event) => {
+                if (mapActive && !stage.contains(event.target)) setMapActive(false);
+            });
+            mapDone?.addEventListener('click', () => {
+                setMapActive(false);
+                stage.focus({ preventScroll: true });
+            });
+            new IntersectionObserver(([entry]) => {
+                if (mapActive && entry.intersectionRatio < 0.2) setMapActive(false);
+            }, { threshold: 0.2 }).observe(stage);
 
-                        ['Union-Find / Disjoint Set Union', 'Union by Rank', 1.15],
-                        ['Union-Find / Disjoint Set Union', 'Pfadkompression', 1.15]
-                    ].forEach(([from, to, weight]) => addConceptEdge(from, to, weight));
+            const useZoomTool = (action) => () => {
+                setMapActive(true);
+                action();
+            };
+            zoomOut?.addEventListener('click', useZoomTool(() => zoomGraph(1 / 1.4, undefined, undefined, true)));
+            zoomIn?.addEventListener('click', useZoomTool(() => zoomGraph(1.4, undefined, undefined, true)));
+            resetView?.addEventListener('click', useZoomTool(() => resetGraphView(true)));
 
-                    addEdge('automata-course', 'automata-vorwort', 1.2);
-                    addEdge('automata-vorwort', 'automata-chomsky', 1.2);
-                    addEdge('automata-vorwort', 'automata-berechenbarkeit', 1.2);
-                    addEdge('automata-chomsky', 'automata-dfa', 1.0);
-                    addEdge('automata-dfa', 'automata-nfa', 1.0);
-                    addEdge('automata-chomsky', 'automata-nfa', 1.0);
-                    addEdge('automata-chomsky', 'automata-pda', 1.0);
-                    addEdge('automata-berechenbarkeit', 'automata-tm', 1.0);
-                    addEdge('automata-nfa', 'automata-beweise', 1.0);
-                    addEdge('automata-beweise', 'automata-wortlaut', 0.95);
-                    addEdge('publication-jenacraft', 'publication-gothacraft', 1.2);
-                    addEdge('publication-jenacraft', 'paper-commitment-cultural-heritage', 1.1);
-                    addEdge('publication-jenacraft', 'paper-urban-history-minecraft-chatgpt', 1.1);
-
-                    await loadSiblingRepositoryNodes();
-                    layoutClusterBoxes();
-                    status.textContent = t('pages.home.loaded', `${nodes.length} Inhalte geladen · aktualisiert aus dem aktuellen Repository-Stand`, { count: nodes.length });
-                    selectedId = nodes[0]?.id || null;
-                    resetGraphView();
-                    renderGraph(searchInput.value);
-                } catch (error) {
-                    status.textContent = t('pages.home.loadFallback', 'Der Wissensgraph konnte nicht live geladen werden. Die Seite zeigt die statische Struktur an.');
-                    if (!nodes.length) {
-                        createNode('index.html', 'Startseite', 'Seite', 'Die Startseite der GitHub-Page.');
-                        createNode('src/projekte.html', 'Projekte', 'Seite', 'Projektübersicht.');
-                        createNode('src/kontakt.html', 'Kontakt', 'Seite', 'Kontaktseite.');
-                        createNode('https://datenflix007.github.io/tools/AlgoDatCourse/', 'AlgoDat', 'Modul', 'Interaktiver Lernkurs.');
-                        nodes.push({ id: 'publication-jenacraft', path: 'src/Referenzen.html#jenacraft', title: 'JenaCraft', kind: 'Publikation', summary: 'Publikation eines Lehrkonzeptes: Die Stadt der Zukunft.', source: 'manual' });
+            let stageWidth = stage.clientWidth;
+            let resizeTimer = 0;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    if (stage.clientWidth === stageWidth) return;
+                    stageWidth = stage.clientWidth;
+                    if (nodes.length) {
                         layoutClusterBoxes();
-                        selectedId = nodes[0]?.id || null;
-                        resetGraphView();
                         renderGraph(searchInput.value);
                     }
+                    resetGraphView();
+                }, 150);
+            });
+            resetGraphView();
+
+            // The status text changes while loading, so it is translated here instead of through data-i18n.
+            let statusText = () => '';
+            function setStatus(text) {
+                statusText = text;
+                status.textContent = text();
+            }
+
+            // The data is collected by scripts/build-knowledge-graph.mjs, which GitHub runs every day.
+            async function loadGraph() {
+                status.removeAttribute('data-i18n');
+                setStatus(() => t('pages.home.loading', 'Lade Wissenskarte …'));
+                try {
+                    const response = await fetch('assets/data/knowledge-graph.json', { cache: 'no-cache' });
+                    if (!response.ok) throw new Error(`Knowledge map returned ${response.status}`);
+                    const data = await response.json();
+                    nodes = data.nodes;
+                    layoutClusterBoxes();
+                    resetGraphView();
+                    renderGraph(searchInput.value);
+                    setStatus(() => {
+                        const date = new Date(`${data.updated}T12:00:00`).toLocaleDateString(document.documentElement.lang || 'de');
+                        return t('pages.home.loaded', `${nodes.length} Inhalte · zuletzt aktualisiert am ${date}`, { count: nodes.length, date });
+                    });
+                } catch (error) {
+                    setStatus(() => t('pages.home.loadFallback', 'Die Wissenskarte konnte nicht geladen werden. Bitte lade die Seite neu.'));
                 }
             }
 
             document.addEventListener('datenflix:i18n-applied', () => {
-                if (nodes.length) renderGraph(searchInput.value);
+                status.textContent = statusText();
+                if (!nodes.length) return;
+                // Redrawing replaces the elements, so keyboard focus has to be put back.
+                const { cluster, id } = pan.contains(document.activeElement) ? document.activeElement.dataset : {};
+                layoutClusterBoxes();
+                renderGraph(searchInput.value);
+                resetGraphView();
+                if (cluster || id) {
+                    [...pan.querySelectorAll('[data-cluster], [data-id]')]
+                        .find((element) => element.dataset.cluster === cluster && element.dataset.id === id)
+                        ?.focus({ preventScroll: true });
+                }
             });
             loadGraph();
         }

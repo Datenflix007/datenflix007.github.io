@@ -1,0 +1,310 @@
+{
+  "hinweis": "Feste Angaben für die Wissenskarte. entries: Titel, Kategorie oder Text von Hand festlegen oder Einträge ohne eigene Seite ergänzen. hidden: Seiten ausblenden.",
+  "hidden": [
+    "https://datenflix007.github.io/guides/Referenzen.html",
+    "https://datenflix007.github.io/guides/kontakt.html",
+    "https://datenflix007.github.io/guides/projekte.html",
+    "https://datenflix007.github.io/guides/DAB_naturerlebniszentrum/",
+    "https://datenflix007.github.io/tools/AlltagsLabor/einpflegen.html"
+  ],
+  "entries": [
+    {
+      "path": "https://datenflix007.github.io/tools/AlltagsLabor/",
+      "title": "Alltagslabor",
+      "category": "projects",
+      "summary": "Projekt aus Digitales Lehren und Lernen in der Werkstattschule Jena."
+    },
+    {
+      "path": "https://github.com/Datenflix007/EinsatzDisponierungSoftware",
+      "title": "EDSp",
+      "category": "projects",
+      "summary": "Einsatz-Leit-Software als Projektarbeit."
+    },
+    {
+      "path": "src/projekte.html#lautstaerke-visualisierung",
+      "title": "Lautstärke-Visualisierung",
+      "category": "projects",
+      "summary": "Unity-Projekt zur Visualisierung von Lautstärke."
+    },
+    {
+      "path": "https://github.com/Datenflix007/L-S/tree/main",
+      "title": "LÜS",
+      "category": "projects",
+      "summary": "Lernstands-Überprüfungs-Software."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/AlgoDatCourse/DatastructureLab.html",
+      "title": "DatastructureLab",
+      "category": "tools",
+      "summary": "Interaktives Labor zum Erstellen, Visualisieren und Ausprobieren zentraler Datenstrukturen."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/AlgoDatCourse/",
+      "title": "AlgoDat-Kurs",
+      "category": "tools",
+      "summary": "Interaktiver Kurs zu Algorithmen, Datenstrukturen, Laufzeitanalyse und Sortierverfahren."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/titrainer/",
+      "title": "TI-Trainer",
+      "category": "tools",
+      "summary": "Interaktive Lernumgebung zu Automaten, Algorithmen und Datenstrukturen."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/AlgorithmPlanner/",
+      "title": "AlgorithmPlanner",
+      "category": "tools",
+      "summary": "Visueller Baukasten zum Modellieren von Programmabläufen, Struktogrammen, Flussdiagrammen und UML."
+    },
+    {
+      "path": "https://github.com/Datenflix007/holo-history",
+      "title": "Hologramm-History",
+      "category": "tools",
+      "summary": "Webanwendung für Fragen an historische Persönlichkeiten."
+    },
+    {
+      "path": "https://github.com/Datenflix007/UBHeidelbergAuthorTracker",
+      "title": "UB Heidelberg Author Tracker",
+      "category": "tools",
+      "summary": "Lokaler Collector fuer Autorenindizes historischer Zeitschriften aus UB Heidelberg/DWork und ThULB/journals@UrMEL."
+    },
+    {
+      "path": "https://github.com/Datenflix007/AuthorPublicationTracker",
+      "title": "Author Publication Tracker",
+      "category": "tools",
+      "summary": "Lokale Python-/Svelte-Anwendung fuer quellenkritische Veroeffentlichungsverzeichnisse frei eingegebener Autorinnen und Autoren."
+    },
+    {
+      "path": "https://github.com/Datenflix007/NARA-Trace",
+      "title": "NARA-Trace",
+      "category": "tools",
+      "summary": "Lokales Forschungswerkzeug fuer quellennahe Personensuche im National Archives Catalog der NARA."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/markdownGenerator/",
+      "title": "Markdown-Generator",
+      "category": "tools",
+      "summary": "Webanwendung zum Erzeugen von Markdown-Dateien."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/PaperMaker/",
+      "title": "Paper-Maker",
+      "category": "tools",
+      "summary": "Browser-Editor fuer Hausarbeiten mit A4-Layout, Inhaltsverzeichnis, Zeichenzaehler, Fussnoten, Literaturverwaltung, LaTeX-Import und PDF-/ZIP-Export."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/manuscriptMaker/",
+      "title": "Manuskript-Maker",
+      "category": "tools",
+      "summary": "Tool zum Erstellen und Bearbeiten von Manuskripten."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/memeMaker/",
+      "title": "Meme-Maker",
+      "category": "tools",
+      "summary": "Tool zum Erstellen von Memes."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/KunstWerk/",
+      "title": "KunstWerk",
+      "category": "tools",
+      "summary": "Photoshop-aehnliches Browser-Tool fuer Bildbearbeitung mit Auswahl, Zuschnitt, Verpixelung, Magic Pen, Hintergrundentfernung, Korrekturen und Filtern."
+    },
+    {
+      "path": "https://github.com/Datenflix007/MySQL_TraineeGround",
+      "title": "MySQL-Trainee-Ground",
+      "category": "tools",
+      "summary": "Docker-Umgebung zum Lernen und Vertiefen von SQL-Kenntnissen."
+    },
+    {
+      "path": "src/projekte.html#mywebhub",
+      "title": "MyWebHub",
+      "category": "tools",
+      "summary": "Startseite für den Webbrowser mit lokal gespeicherten Daten."
+    },
+    {
+      "path": "https://github.com/Datenflix007/JenaTramBoard",
+      "title": "JenaTramBoard",
+      "category": "tools",
+      "summary": "Kompakter Abfahrtsmonitor für Jenaer Straßenbahnen mit lokaler Web-UI und Desktop-Fenster."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/regie/index(1).html",
+      "title": "Regie Wall",
+      "category": "tools",
+      "summary": "Regie- und Monitorwand zum Anordnen mehrerer Websites, Login-Seiten, YouTube- oder HLS-Streams und lokaler Quellen."
+    },
+    {
+      "path": "https://github.com/Datenflix007/OCR-Extractor",
+      "title": "OCR-Extractor",
+      "category": "tools",
+      "summary": "Werkzeug zur Texterkennung und Dokumentenauswertung."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/qrgenerator/",
+      "title": "QR-Generator",
+      "category": "tools",
+      "summary": "Webanwendung zum Generieren angepasster QR-Codes."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/scrum4school/",
+      "title": "Scrum 4 School",
+      "category": "tools",
+      "summary": "Webanwendung zum strukturierten Arbeiten im Schulkontext."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/SchoolNotebook/",
+      "title": "School-Notebook",
+      "category": "tools",
+      "summary": "Webanwendung mit IDE und Konsole für eine Python-nachempfundene Sprache."
+    },
+    {
+      "path": "https://github.com/Datenflix007/zotero-webdav-GithubViaDocker",
+      "title": "Zotero x Docker x Github",
+      "category": "tools",
+      "summary": "Setup zur Synchronisation von Zotero über selbst gehosteten WebDAV."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/tivisualiser/",
+      "title": "TIVisualizer",
+      "category": "tools",
+      "summary": "Webanwendung zur Visualisierung der Von-Neumann-Architektur."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/AutomataLab/",
+      "title": "AutomataLab",
+      "category": "tools",
+      "summary": "Werkzeug zum Konstruieren, Simulieren und Transformieren endlicher Automaten, Kellerautomaten und Turingmaschinen."
+    },
+    {
+      "path": "https://datenflix007.github.io/guides/informatikgeschichte.html",
+      "title": "Informatikgeschichte",
+      "category": "guides",
+      "summary": "Themenbereich mit zweispurigem Zeitstrahl zu Erfolgen der theoretischen und praktischen Informatik."
+    },
+    {
+      "path": "https://datenflix007.github.io/guides/Informatikgeschichte/lambda-calculus/",
+      "title": "Lambda-Kalkuel Labor",
+      "category": "tools",
+      "summary": "Interaktives Labor zu Alonzo Church: Lambda-Terme eingeben, Beta-Reduktion ueben und Normalformen pruefen."
+    },
+    {
+      "path": "https://datenflix007.github.io/guides/Informatikgeschichte/analytical-engine/",
+      "title": "Babbage Analytical Engine Emulator",
+      "category": "tools",
+      "summary": "Didaktischer Browser-Emulator zu Store, Mill, Operation Cards, Variable Cards, Schleifen und Druckerausgabe."
+    },
+    {
+      "path": "https://datenflix007.github.io/guides/Informatikgeschichte/z3-emulator/",
+      "title": "Z3 Emulator",
+      "category": "tools",
+      "summary": "Didaktischer Browser-Emulator zu Konrad Zuses Z3: Programmstreifen lesen, Speicherworte laden, Register und Gleitkommaoperationen Schritt fuer Schritt verfolgen."
+    },
+    {
+      "path": "https://datenflix007.github.io/guides/Informatikgeschichte/emulator-lab/",
+      "title": "Informatikgeschichte Emulator-Lab",
+      "category": "tools",
+      "summary": "Sammlung echter Mini-Emulatoren zu ELIZA, Turingmaschine, Relaislogik, BASIC, RSA, DNS, MapReduce und weiteren Zeitstrahl-Meilensteinen."
+    },
+    {
+      "path": "https://datenflix007.github.io/guides/Informatikgeschichte/a0-compiler/",
+      "title": "A-0 Compiler Emulator",
+      "category": "tools",
+      "summary": "Didaktischer Browser-Emulator zum A-0 System Compiler: erst Compilerwerkzeug bauen, dann Abstraktionsebene fuer spaetere Hochsprachen nachvollziehen."
+    },
+    {
+      "path": "https://datenflix007.github.io/guides/Informatikgeschichte/eniac-emulator/",
+      "title": "ENIAC Emulator",
+      "category": "tools",
+      "summary": "Didaktischer Browser-Emulator zu ENIAC: Patch-Deck, 20 dezimale Akkumulatoren, Konstantensender, Impulsleitungen und Punched-Card-Ausgabe."
+    },
+    {
+      "path": "https://datenflix007.github.io/guides/exe/programm-exe-erstellen.html",
+      "title": "Programm.exe erstellen",
+      "category": "guides",
+      "summary": "Guide zum Erzeugen startbarer Windows-EXE-Dateien aus Python-, Java-, C#-, Node.js-, Go- und Rust-Projekten."
+    },
+    {
+      "path": "https://datenflix007.github.io/guides/installer/installer-guide.html",
+      "title": "Installer Guide",
+      "category": "guides",
+      "summary": "Guide zu Setup.exe, CLI-Installern, Tkinter-Installer-UI, Startmenü, Desktop-Verknüpfung, Icons sowie Java- und Python-Packaging."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/titrainer/automaten.html",
+      "title": "Automaten & Berechenbarkeit",
+      "category": "automata",
+      "summary": "Kursseite zu Automatenmodellen, Sprachklassen und Berechenbarkeit."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/titrainer/automaten.html#vorwort",
+      "title": "Vorwort: Zwei Ordnungen",
+      "category": "automata",
+      "summary": "Einordnung von Chomsky-Hierarchie und Berechenbarkeit als zwei Perspektiven."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/titrainer/automaten.html#chomsky",
+      "title": "1. Chomsky-Hierarchie",
+      "category": "automata",
+      "summary": "Sprachklassen von regulär über kontextfrei und kontextsensitiv bis rekursiv aufzählbar."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/titrainer/automaten.html#berechenbarkeit",
+      "title": "2. Berechenbarkeit (REC/RE)",
+      "category": "automata",
+      "summary": "Unterscheidung zwischen entscheidbaren und semi-entscheidbaren Sprachen."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/titrainer/automaten.html#dfa",
+      "title": "3. DFA",
+      "category": "automata",
+      "summary": "Deterministische endliche Automaten und reguläre Sprachen."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/titrainer/automaten.html#nfa",
+      "title": "4. NFA",
+      "category": "automata",
+      "summary": "Nichtdeterministische endliche Automaten und Potenzmengenkonstruktion."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/titrainer/automaten.html#pda",
+      "title": "5. PDA",
+      "category": "automata",
+      "summary": "Kellerautomaten als Automatenmodell mit Stack."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/titrainer/automaten.html#tm",
+      "title": "6. Turingmaschine",
+      "category": "automata",
+      "summary": "Turingmaschinen als Standardmodell der Berechenbarkeit."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/titrainer/automaten.html#beweise",
+      "title": "Beweise",
+      "category": "automata",
+      "summary": "Beweisskizzen im Automatenkurs, unter anderem NFA zu DFA und Pumping Lemma."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/titrainer/rote-boxen.html",
+      "title": "Wortlaut-Sammlung",
+      "category": "automata",
+      "summary": "Sammlung der Definitionen, Beispiele, Lemmata und Sätze aus dem Automatenkurs."
+    },
+    {
+      "path": "https://datenflix007.github.io/guides/WennZeit%C3%9CberLebenEntscheidet/poster-viewer.html",
+      "title": "Wenn Zeit Leben rettet",
+      "category": "references",
+      "summary": "Wissenschaftliches Poster und Poster Viewer zur Digitalisierung in der präklinischen Notfallmedizin."
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/titrainer/vna/",
+      "title": "Von-Neumann-Architektur",
+      "category": "tools"
+    },
+    {
+      "path": "https://datenflix007.github.io/tools/AlgoDatCourse/infopedia.html",
+      "title": "InfoPedia",
+      "category": "tools"
+    }
+  ]
+}

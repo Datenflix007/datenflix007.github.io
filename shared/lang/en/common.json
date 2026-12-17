@@ -28,6 +28,10 @@
     "home": "Go to Felix Staacke's home page"
   },
   "links": {
+    "open": "Open project",
+    "readArticle": "Read article",
+    "presentation": "Presentation on 4dcity",
+    "viewResults": "View results",
     "github": "View on GitHub",
     "article": "article",
     "course": "Go to course",

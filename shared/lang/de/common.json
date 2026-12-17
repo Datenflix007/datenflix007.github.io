@@ -28,6 +28,10 @@
     "home": "Zur Startseite von Felix Staacke"
   },
   "links": {
+    "open": "Projekt öffnen",
+    "readArticle": "Artikel lesen",
+    "presentation": "Präsentation auf 4dcity",
+    "viewResults": "Ergebnisse ansehen",
     "github": "Auf GitHub ansehen",
     "article": "Artikel",
     "course": "Zum Kurs",
