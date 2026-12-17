@@ -7,6 +7,8 @@
     "clearFilters": "Clear filters",
     "previous": "Previous",
     "next": "Next",
+    "pauseVideo": "Pause video",
+    "playVideo": "Play video",
     "focus": "Focus",
     "exitFocus": "Exit focus",
     "print": "Print"

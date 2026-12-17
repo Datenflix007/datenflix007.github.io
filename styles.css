@@ -324,7 +324,8 @@ html body.home {
 }
 
 .story__go:focus-visible,
-.showcase__strip button:focus-visible {
+.showcase__strip button:focus-visible,
+.showcase__toggle:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
@@ -361,10 +362,11 @@ html body.home {
     visibility: visible;
 }
 
-.showcase__slide > img {
+.showcase__slide > img,
+.showcase__slide > video {
     position: absolute;
-    inset: 0 0 0 34%;
-    width: 66%;
+    inset: 0 0 0 42%;
+    width: 58%;
     height: 100%;
     object-fit: cover;
     object-position: center top;
@@ -374,7 +376,39 @@ html body.home {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, #0f1726 34%, rgba(15, 23, 38, .84) 48%, rgba(15, 23, 38, 0) 72%);
+    background: linear-gradient(90deg, #0f1726 42%, rgba(15, 23, 38, .7) 47%, rgba(15, 23, 38, 0) 56%);
+}
+
+.showcase__toggle {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 50%;
+    background: rgba(11, 13, 16, .72);
+    cursor: pointer;
+}
+
+.showcase__toggle::before {
+    content: "";
+    position: absolute;
+    inset: 14px 15px;
+    border: solid #fff;
+    border-width: 0 4px;
+}
+
+.showcase__toggle.is-paused::before {
+    inset: 13px 13px 13px 17px;
+    border: 0;
+    background: #fff;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.showcase__toggle:hover {
+    background: #12324a;
 }
 
 .showcase__text {
@@ -384,7 +418,7 @@ html body.home {
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    width: min(470px, 100%);
+    width: min(440px, 100%);
     height: 100%;
     padding: 40px 0 40px 44px;
 }
@@ -632,15 +666,21 @@ html body.home {
 
 @media (max-width: 760px) {
     .showcase__stage {
-        height: 560px;
+        height: 620px;
     }
-    .showcase__slide > img {
+    .showcase__slide > img,
+    .showcase__slide > video {
         inset: 0;
         width: 100%;
-        height: 42%;
+        height: 46%;
     }
     .showcase__slide::after {
-        background: linear-gradient(rgba(15, 23, 38, 0) 22%, #0f1726 42%);
+        background: linear-gradient(rgba(15, 23, 38, 0) 36%, #0f1726 46%);
+    }
+    .showcase__toggle {
+        top: 12px;
+        right: 12px;
+        bottom: auto;
     }
     .showcase__text {
         justify-content: flex-end;

@@ -67,7 +67,9 @@
   
 
         <section class="showcase" id="showcase" aria-label="Highlights" data-i18n-aria-label="pages.home.timeline.highlights" hidden>
-            <div class="showcase__stage"></div>
+            <div class="showcase__stage">
+                <button type="button" class="showcase__toggle" hidden></button>
+            </div>
             <div class="showcase__strip"></div>
         </section>
 
@@ -161,8 +163,9 @@
                         <svg class="stories__thread" aria-hidden="true"></svg>
                         <!-- Neuer Eintrag: einen <article class="story">-Block kopieren und oben einfügen (neueste zuerst).
                              Mit data-highlight="Nummer" erscheint er zusätzlich oben in der Highlight-Bühne.
+                             Mit data-trailer="media/trailer/name" läuft dort statt des Bildes das Video name.mp4 (Startbild: name.webp).
                              Texte für data-i18n stehen in shared/lang/<sprache>/pages.json; ohne data-i18n gilt der Text von hier. -->
-                        <article class="story" data-highlight="1">
+                        <article class="story" data-highlight="1" data-trailer="media/trailer/chronoglobe">
                             <img class="story__image" src="media/projekte/chronoglobe.webp" alt="ChronoGlobe: Globus mit Reichen der Antike und Zeitleiste" loading="lazy" decoding="async">
                             <div class="story__text">
                                 <h3>ChronoGlobe</h3>
@@ -174,7 +177,7 @@
                             </div>
                         </article>
 
-                        <article class="story" data-highlight="4">
+                        <article class="story" data-highlight="4" data-trailer="media/trailer/desktopsim">
                             <img class="story__image" src="media/projekte/desktopsim-history.png" alt="DesktopSim mit Auswahl verschiedener Betriebssysteme" loading="lazy" decoding="async">
                             <div class="story__text">
                                 <h3>DesktopSim</h3>
@@ -198,7 +201,7 @@
                             </div>
                         </article>
 
-                        <article class="story" data-highlight="5">
+                        <article class="story" data-highlight="5" data-trailer="media/trailer/nara-trace">
                             <img class="story__image" src="https://raw.githubusercontent.com/Datenflix007/NARA-Trace/main/image/README/1784997630941.png" alt="NARA-Trace Suchoberfläche" loading="lazy" decoding="async">
                             <div class="story__text">
                                 <h3>NARA-Trace</h3>
@@ -210,7 +213,7 @@
                             </div>
                         </article>
 
-                        <article class="story" data-highlight="3">
+                        <article class="story" data-highlight="3" data-trailer="media/trailer/datastructurelab">
                             <img class="story__image" src="media/projekte/datastructureLab.png" alt="DatastructureLab mit visualisierter Datenstruktur" loading="lazy" decoding="async">
                             <div class="story__text">
                                 <h3>DatastructureLab</h3>
@@ -234,7 +237,7 @@
                             </div>
                         </article>
 
-                        <article class="story" data-highlight="2">
+                        <article class="story" data-highlight="2" data-trailer="media/trailer/plakat">
                             <img class="story__image" src="media/projekte/iug.png" alt="Wissenschaftliches Plakat" loading="lazy" decoding="async">
                             <div class="story__text">
                                 <h3>Wissenschaftliches Plakat: Wenn Zeit Leben rettet.</h3>
@@ -351,6 +354,7 @@
                     observer.observe(section);
                 });
                 section.classList.add('is-revealed');
+                section.dispatchEvent(new Event('revealed'));
                 await pause(450);
             }
         }
@@ -489,6 +493,11 @@
             if (!showcase || !stories.length) return;
             const stage = showcase.querySelector('.showcase__stage');
             const strip = showcase.querySelector('.showcase__strip');
+            const toggle = showcase.querySelector('.showcase__toggle');
+            const t = (key, fallback) => window.DatenflixI18n?.translate(key) || fallback;
+            let current = 0;
+            let onScreen = false;
+            let wantsToPlay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             const items = stories.map((story, index) => {
                 const image = story.querySelector('.story__image').cloneNode();
@@ -499,7 +508,18 @@
                 text.className = 'showcase__text';
                 const slide = document.createElement('div');
                 slide.className = 'showcase__slide';
-                slide.append(image, text);
+                let video = null;
+                if (story.dataset.trailer) {
+                    video = document.createElement('video');
+                    video.muted = true;
+                    video.loop = true;
+                    video.playsInline = true;
+                    video.preload = 'none';
+                    video.poster = `${story.dataset.trailer}.webp`;
+                    video.src = `${story.dataset.trailer}.mp4`;
+                    video.setAttribute('aria-label', image.alt);
+                }
+                slide.append(video || image, text);
                 stage.appendChild(slide);
 
                 const thumb = image.cloneNode();
@@ -510,7 +530,7 @@
                 button.append(thumb, story.querySelector('h3').textContent);
                 button.addEventListener('click', () => show(index));
                 strip.appendChild(button);
-                return { slide, button };
+                return { slide, button, video };
             });
 
             function show(active) {
@@ -518,7 +538,48 @@
                     slide.classList.toggle('is-active', index === active);
                     button.setAttribute('aria-pressed', String(index === active));
                 });
+                if (active !== current && items[active].video) items[active].video.currentTime = 0;
+                current = active;
+                updatePlayback();
             }
+
+            // Only the visible trailer is loaded and played.
+            function updatePlayback() {
+                const revealed = !playIntro || showcase.classList.contains('is-revealed');
+                items.forEach(({ video }, index) => {
+                    if (!video) return;
+                    if (index !== current || !onScreen || !revealed || !wantsToPlay) {
+                        video.pause();
+                        return;
+                    }
+                    video.play().catch((error) => {
+                        // The browser may forbid autoplay, for example in power saving mode.
+                        if (error.name !== 'NotAllowedError') return;
+                        wantsToPlay = false;
+                        updateToggle();
+                    });
+                });
+                updateToggle();
+            }
+
+            function updateToggle() {
+                toggle.hidden = !items[current].video;
+                toggle.classList.toggle('is-paused', !wantsToPlay);
+                toggle.setAttribute('aria-label', wantsToPlay
+                    ? t('common.buttons.pauseVideo', 'Video anhalten')
+                    : t('common.buttons.playVideo', 'Video abspielen'));
+            }
+
+            toggle.addEventListener('click', () => {
+                wantsToPlay = !wantsToPlay;
+                updatePlayback();
+            });
+            showcase.addEventListener('revealed', updatePlayback);
+            document.addEventListener('datenflix:i18n-applied', updateToggle);
+            new IntersectionObserver(([entry]) => {
+                onScreen = entry.isIntersecting;
+                updatePlayback();
+            }, { threshold: 0.25 }).observe(stage);
             show(0);
             showcase.hidden = false;
         }
