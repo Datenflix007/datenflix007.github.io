@@ -510,17 +510,6 @@ html body.home {
     stroke-linecap: round;
 }
 
-.thread-bead {
-    fill: #f3e9d2;
-    stroke: #22060b;
-    stroke-width: 2px;
-    paint-order: stroke;
-}
-
-.thread-bead.is-highlight {
-    fill: #f6c35b;
-}
-
 .story {
     --w: 1;
     position: relative;

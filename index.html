@@ -187,7 +187,7 @@
                         </article>
 
                         <article class="story">
-                            <img class="story__image" src="https://raw.githubusercontent.com/Datenflix007/UBHeidelbergAuthorTracker/main/image/README/1784999419311.png" alt="UB Heidelberg Author Tracker" loading="lazy" decoding="async">
+                            <img class="story__image" src="https://raw.githubusercontent.com/Datenflix007/UBHeidelbergAuthorTracker/main/image/README/1784999426762.png" alt="UB Heidelberg Author Tracker: Autorenindex der Zeitschrift Der Kunstwart mit 547 Autoren" loading="lazy" decoding="async">
                             <div class="story__text">
                                 <h3>UB Heidelberg Author Tracker</h3>
                                 <p class="story__date">25.07.2026</p>
@@ -524,15 +524,13 @@
         }
 
         // A red thread with a knot for every entry. The knot of the current entry loosens into an open loop.
-        function createThread(svg, stories) {
+        function createThread(svg) {
             svg.innerHTML = `<defs><linearGradient id="thread-color" gradientUnits="userSpaceOnUse" x1="0" x2="0">
                 <stop class="thread-past"/><stop class="thread-next" offset="1"/></linearGradient></defs>
                 <path class="thread-fray"/><path class="thread-line"/><path class="thread-twist"/>
-                <path class="thread-gap"/><path class="thread-line"/><path class="thread-twist"/>`
-                + stories.map((story) => `<circle class="thread-bead${story.dataset.highlight ? ' is-highlight' : ''}"/>`).join('');
+                <path class="thread-gap"/><path class="thread-line"/><path class="thread-twist"/>`;
             const gradient = svg.querySelector('linearGradient');
             const [fray, line, twist, gap, overLine, overTwist] = svg.querySelectorAll(':scope > path');
-            const beads = [...svg.querySelectorAll('.thread-bead')];
 
             // Projection of an overhand knot; it crosses itself at ±0.52, ±1.73 and ±1.93.
             const END = 1.98;
@@ -604,9 +602,6 @@
                     }
                     const [x, y] = knot.at(-1);
                     previous = { x, y, ...slope };
-                    beads[index].setAttribute('cx', axis);
-                    beads[index].setAttribute('cy', center.toFixed(1));
-                    beads[index].setAttribute('r', (weights[index] * (narrow ? 4 : 6.5)).toFixed(2));
                 });
                 const end = { x: axis, y: height - 6, dx: 0, dy: 1 };
                 connect(previous, end);
@@ -634,7 +629,7 @@
             const view = section.querySelector('.stories__view');
             const list = section.querySelector('.stories__list');
             const stories = [...list.querySelectorAll('.story')];
-            const drawThread = createThread(section.querySelector('.stories__thread'), stories);
+            const drawThread = createThread(section.querySelector('.stories__thread'));
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
             const COMPACT = 84;
             const GAP = 14;
