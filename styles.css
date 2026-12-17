@@ -544,6 +544,14 @@ html body.home {
     stroke-linecap: round;
 }
 
+.thread-hair {
+    fill: none;
+    stroke: url(#thread-color);
+    stroke-width: .8px;
+    stroke-linecap: round;
+    opacity: .75;
+}
+
 .story {
     --w: 1;
     position: relative;

@@ -584,101 +584,370 @@
             showcase.hidden = false;
         }
 
-        // A red thread with a knot for every entry. The knot of the current entry loosens into an open loop.
+        // A red thread with a knot for every entry. Every knot and every stretch has its own,
+        // seeded character, the slack parts swing after scrolling, and the knot of the current
+        // entry is pulled open loop by loop, as if fingers tugged at it in several places.
         function createThread(svg) {
             svg.innerHTML = `<defs><linearGradient id="thread-color" gradientUnits="userSpaceOnUse" x1="0" x2="0">
                 <stop class="thread-past"/><stop class="thread-next" offset="1"/></linearGradient></defs>
-                <path class="thread-fray"/><path class="thread-line"/><path class="thread-twist"/>
+                <path class="thread-fray"/><path class="thread-hair"/><path class="thread-line"/><path class="thread-twist"/>
                 <path class="thread-gap"/><path class="thread-line"/><path class="thread-twist"/>`;
             const gradient = svg.querySelector('linearGradient');
-            const [fray, line, twist, gap, overLine, overTwist] = svg.querySelectorAll(':scope > path');
+            const [fray, hair, line, twist, gap, overLine, overTwist] = svg.querySelectorAll(':scope > path');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-            // Projection of an overhand knot; it crosses itself at ±0.52, ±1.73 and ±1.93.
+            const random = (seed) => () => {
+                seed = (seed + 0x6d2b79f5) | 0;
+                let r = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+                r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+                return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+            };
+            const noise = (seed, k) => {
+                const v = Math.sin(seed * 12.9898 + k * 78.233) * 43758.5453;
+                return v - Math.floor(v);
+            };
+            const between = (rand, min, max) => min + rand() * (max - min);
+            const ease = (from, to, value) => {
+                const t = Math.max(0, Math.min(1, (value - from) / (to - from)));
+                return t * t * (3 - 2 * t);
+            };
+
+            // Projection of an overhand knot.
             const END = 1.98;
-            const KNOT = Array.from({ length: 67 }, (_, step) => {
+            const BASE = Array.from({ length: 67 }, (_, step) => {
                 const t = -END + step / 66 * 2 * END;
                 return { t, x: t ** 4 - 4 * t ** 2 + 2, y: (t ** 3 - 3 * t) * 1.3 };
             });
-            const SLOPE = { x: 4 * END ** 3 - 8 * END, y: (3 * END ** 2 - 3) * 1.3 };
-            const SLOPE_LENGTH = Math.hypot(SLOPE.x, SLOPE.y);
-            // Parts that lie on top, so that over and under alternate along the thread.
-            const OVER = [[-1.98, -1.83], [-.82, -.22], [1.6, 1.83]];
+
+            const knots = [];
+            function knotStyle(index) {
+                if (!knots[index]) {
+                    const rand = random(index * 7919 + 101);
+                    const ranks = [0, 1, 2];
+                    for (let i = 2; i > 0; i -= 1) {
+                        const j = Math.floor(rand() * (i + 1));
+                        [ranks[i], ranks[j]] = [ranks[j], ranks[i]];
+                    }
+                    knots[index] = {
+                        side: (index % 2 ? -1 : 1) * (rand() < 0.8 ? 1 : -1),
+                        scale: between(rand, 0.8, 1.2),
+                        aspect: between(rand, 0.82, 1.18),
+                        turn: between(rand, -0.34, 0.34),
+                        skew: between(rand, -0.25, 0.25),
+                        flip: rand() < 0.4,
+                        shift: between(rand, -1, 1),
+                        // Three fingers grab the knot at different places and pull one after another.
+                        pulls: ranks.map((rank, finger) => ({
+                            at: -1.6 + (finger + between(rand, 0.15, 0.85)) * 3.2 / 3,
+                            from: 0.04 + rank * 0.2 + rand() * 0.08,
+                            strength: between(rand, 0.3, 0.75),
+                            spread: between(rand, 0.25, 0.5)
+                        })),
+                        hairs: rand() < 0.5 ? [rand()] : [],
+                        seed: index * 31 + 7
+                    };
+                }
+                return knots[index];
+            }
+
+            const stretches = [];
+            function stretchStyle(index) {
+                if (!stretches[index]) {
+                    const rand = random(index * 104729 + 13);
+                    stretches[index] = {
+                        sag: between(rand, -1, 1),
+                        wave: between(rand, -0.45, 0.45),
+                        phase: rand() * Math.PI * 2,
+                        lean: between(rand, 0.7, 1.4),
+                        slack: between(rand, 0.55, 1.1),
+                        hairs: Array.from({ length: Math.floor(rand() * 3) }, () => between(rand, 0.08, 0.92)),
+                        seed: index * 53 + 3,
+                        // A damped spring for the sideways swing.
+                        d: 0,
+                        u: 0,
+                        rate: Math.PI * 2 * between(rand, 0.8, 1.5),
+                        damping: between(rand, 0.14, 0.24),
+                        gain: (rand() < 0.5 ? -1 : 1) * between(rand, 0.6, 1.2),
+                        shape: between(rand, -0.5, 0.5)
+                    };
+                }
+                return stretches[index];
+            }
 
             const toPath = (points) => points.map(([x, y], index) => `${index ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
+            const unit = (dx, dy) => {
+                const length = Math.hypot(dx, dy) || 1;
+                return { dx: dx / length, dy: dy / length };
+            };
 
-            // Short slanted strokes across the thread make it look like twisted yarn.
-            function yarn(points, width) {
+            // Short slanted strokes across the thread make it look like twisted yarn; their
+            // spacing and slant wander a little, as in real yarn.
+            function yarn(points, width, seed) {
                 let path = '';
-                let rest = 2;
+                let k = 0;
+                let rest = 1 + noise(seed, 0) * 3;
                 for (let i = 1; i < points.length; i += 1) {
                     const [x0, y0] = points[i - 1];
                     const dx = points[i][0] - x0;
                     const dy = points[i][1] - y0;
                     const length = Math.hypot(dx, dy) || 1;
-                    for (; rest <= length; rest += 4) {
-                        const x = x0 + dx / length * rest;
-                        const y = y0 + dy / length * rest;
-                        const a = (dx * 1.3 - dy * width * .36) / length;
-                        const b = (dy * 1.3 + dx * width * .36) / length;
-                        path += `M${(x - a).toFixed(1)} ${(y - b).toFixed(1)}L${(x + a).toFixed(1)} ${(y + b).toFixed(1)}`;
+                    while (rest <= length) {
+                        k += 1;
+                        const n = noise(seed, k);
+                        if (n < 0.94) {
+                            const x = x0 + dx / length * rest;
+                            const y = y0 + dy / length * rest;
+                            const along = 1.3 * (0.75 + n * 0.5);
+                            const across = width * (0.3 + noise(seed + 1, k) * 0.12);
+                            const a = (dx * along - dy * across) / length;
+                            const b = (dy * along + dx * across) / length;
+                            path += `M${(x - a).toFixed(1)} ${(y - b).toFixed(1)}L${(x + a).toFixed(1)} ${(y + b).toFixed(1)}`;
+                        }
+                        rest += 3.2 + noise(seed + 2, k) * 1.8;
                     }
                     rest -= length;
                 }
                 return path;
             }
 
-            return function draw({ centers, weights, height, reached, top = 0, bottom = height }) {
-                // Only the visible part is drawn, which keeps scrolling smooth.
-                const visible = ([, y]) => y > top - 40 && y < bottom + 40;
+            // A few loose fibres stand out of the thread.
+            function hairs(points, places, width, seed) {
+                return places.map((place, n) => {
+                    const i = Math.max(1, Math.min(points.length - 1, Math.round(place * (points.length - 1))));
+                    const { dx, dy } = unit(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
+                    const side = noise(seed, n + 9) < 0.5 ? -1 : 1;
+                    const length = 2.5 + noise(seed, n + 19) * 4.5;
+                    const nx = -dy * side;
+                    const ny = dx * side;
+                    const x = points[i][0] + nx * width * 0.4;
+                    const y = points[i][1] + ny * width * 0.4;
+                    return `M${x.toFixed(1)} ${y.toFixed(1)}q${(nx * length * 0.5 + dx * 2).toFixed(1)} ${(ny * length * 0.5 + dy * 2).toFixed(1)} ${(nx * length + dx * length * 0.5).toFixed(1)} ${(ny * length + dy * length * 0.5).toFixed(1)}`;
+                }).join('');
+            }
+
+            function knotPoints(style, center, x0, size, open, turn, room) {
+                const cos = Math.cos(turn);
+                const sin = Math.sin(turn);
+                let points = BASE.map(({ t, x, y }) => {
+                    let bulge = 1 + open * 0.12;
+                    style.pulls.forEach((pull) => {
+                        bulge += ease(pull.from, pull.from + 0.4, open) * pull.strength * Math.exp(-(((t - pull.at) / pull.spread) ** 2));
+                    });
+                    const px0 = x * bulge * style.side;
+                    let py = y * bulge * style.aspect;
+                    if (style.flip) py = -py;
+                    const px = px0 + style.skew * py;
+                    return [(px * cos - py * sin) * size, (px * sin + py * cos) * size];
+                });
+                // Stay inside the margin of the list.
+                const left = Math.min(...points.map(([x]) => x));
+                const right = Math.max(...points.map(([x]) => x));
+                const fit = Math.min(1, left < 0 ? room.left / -left : 1, right > 0 ? room.right / right : 1);
+                points = points.map(([x, y]) => [x0 + x * fit, center + y * fit]);
+                return style.flip ? points.reverse() : points;
+            }
+
+            // Where the thread crosses itself near a knot, the parts on top alternate.
+            function crossings(points, from, to) {
+                const found = [];
+                for (let i = from; i < to - 2; i += 1) {
+                    const [ax, ay] = points[i];
+                    const [bx, by] = points[i + 1];
+                    for (let j = i + 2; j < to - 1; j += 1) {
+                        const [cx, cy] = points[j];
+                        const [ex, ey] = points[j + 1];
+                        if (Math.max(cx, ex) < Math.min(ax, bx) || Math.min(cx, ex) > Math.max(ax, bx)
+                            || Math.max(cy, ey) < Math.min(ay, by) || Math.min(cy, ey) > Math.max(ay, by)) continue;
+                        const rx = bx - ax;
+                        const ry = by - ay;
+                        const sx = ex - cx;
+                        const sy = ey - cy;
+                        const cross = rx * sy - ry * sx;
+                        if (!cross) continue;
+                        const p = ((cx - ax) * sy - (cy - ay) * sx) / cross;
+                        const q = ((cx - ax) * ry - (cy - ay) * rx) / cross;
+                        if (p >= 0 && p < 1 && q >= 0 && q < 1) found.push([i + p, j + q]);
+                    }
+                }
+                const order = found.flatMap(([a, b]) => [a, b]).sort((a, b) => a - b);
+                return found.map(([a, b]) => {
+                    const even = order.indexOf(a) % 2 === 0;
+                    return even || order.indexOf(b) % 2 !== 0 ? a : b;
+                });
+            }
+
+            function part(points, at, reach) {
+                const lengths = [0];
+                const from = Math.max(0, Math.floor(at) - 30);
+                const to = Math.min(points.length - 1, Math.ceil(at) + 30);
+                for (let i = from + 1; i <= to; i += 1) {
+                    lengths.push(lengths.at(-1) + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+                }
+                const k = Math.floor(at) - from;
+                const middle = lengths[k] + (lengths[k + 1] - lengths[k]) * (at - Math.floor(at));
+                const pointAt = (s) => {
+                    let i = 0;
+                    while (i < lengths.length - 2 && lengths[i + 1] < s) i += 1;
+                    const f = Math.max(0, Math.min(1, (s - lengths[i]) / ((lengths[i + 1] - lengths[i]) || 1)));
+                    const [x0, y0] = points[from + i];
+                    const [x1, y1] = points[from + i + 1];
+                    return [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f];
+                };
+                const start = middle - reach;
+                const end = middle + reach;
+                const result = [pointAt(start)];
+                lengths.forEach((s, i) => {
+                    if (s > start && s < end) result.push(points[from + i]);
+                });
+                result.push(pointAt(end));
+                return result;
+            }
+
+            // Swinging after scrolling.
+            let last = null;
+            let lastTime = 0;
+            let lastMotion = 0;
+            let velocity = 0;
+            let pending = 0;
+
+            function swing(motion, count, enabled, limit) {
+                const now = performance.now();
+                if (!enabled) {
+                    stretches.forEach((stretch) => { stretch.d = 0; stretch.u = 0; });
+                    velocity = 0;
+                    lastTime = 0;
+                    return false;
+                }
+                if (!lastTime) {
+                    lastTime = now;
+                    lastMotion = motion;
+                }
+                const elapsed = (now - lastTime) / 1000;
+                if (elapsed >= 0.004) {
+                    const speed = Math.max(-3000, Math.min(3000, (motion - lastMotion) / elapsed));
+                    velocity += (speed - velocity) * Math.min(1, elapsed * 10);
+                    lastTime = now;
+                    lastMotion = motion;
+                    let time = Math.min(elapsed, 0.1);
+                    while (time > 0) {
+                        const dt = Math.min(time, 0.008);
+                        time -= dt;
+                        for (let i = 0; i <= count; i += 1) {
+                            const stretch = stretchStyle(i);
+                            const force = stretch.gain * velocity * 0.2;
+                            stretch.u += (force - stretch.rate ** 2 * stretch.d - 2 * stretch.damping * stretch.rate * stretch.u) * dt;
+                            stretch.d = Math.max(-limit, Math.min(limit, stretch.d + stretch.u * dt));
+                        }
+                    }
+                }
+                let moving = Math.abs(velocity) > 5;
+                for (let i = 0; i <= count; i += 1) {
+                    const stretch = stretchStyle(i);
+                    if (Math.abs(stretch.d) > 0.2 || Math.abs(stretch.u) > 1) moving = true;
+                }
+                if (!moving) stretches.forEach((stretch) => { stretch.d = 0; stretch.u = 0; });
+                return moving;
+            }
+
+            function draw(options) {
+                const { centers, weights, height, reached, top = 0, bottom = height, motion = 0, sway = false } = options;
+                last = options;
+                cancelAnimationFrame(pending);
+                pending = 0;
                 const narrow = window.matchMedia('(max-width: 760px)').matches;
                 const axis = narrow ? 21 : 38;
+                const field = narrow ? 48 : 84;
                 const width = narrow ? 4 : 5;
+                const sideways = narrow ? 9 : 20;
+                const moving = swing(motion, centers.length, sway && !reducedMotion.matches, narrow ? 8 : 16);
+
+                // Only the visible part is drawn, which keeps scrolling smooth.
+                const margin = 40;
+                const visible = ([, y]) => y > top - margin && y < bottom + margin;
+                const inside = (x) => Math.max(3, Math.min(field - 3, x));
                 const points = [];
-                const over = [];
+                const pieces = [];
+                const knotsShown = [];
+
                 // Loose stretch of thread between two knots.
-                const connect = (from, to) => {
-                    const pull = Math.min(90, (to.y - from.y) * .9);
-                    for (let step = 1; step < 20; step += 1) {
-                        const s = step / 20;
+                const connect = (from, to, style) => {
+                    const first = points.length - 1;
+                    const span = Math.hypot(to.x - from.x, to.y - from.y);
+                    const pull = Math.min(90, span * 0.9) * style.slack;
+                    const amplitude = sideways * Math.min(1, span / 260);
+                    const steps = Math.max(10, Math.min(40, Math.round(span / 7)));
+                    for (let step = 1; step < steps; step += 1) {
+                        const s = step / steps;
                         const a = 2 * s ** 3 - 3 * s ** 2 + 1;
                         const b = s ** 3 - 2 * s ** 2 + s;
                         const c = s ** 3 - s ** 2;
+                        const bell = Math.sin(Math.PI * s ** style.lean);
+                        const drift = bell * (amplitude * (style.sag + style.wave * Math.sin(Math.PI * 2 * s + style.phase))
+                            + style.d * (1 + style.shape * Math.sin(Math.PI * 2 * s)));
                         points.push([
-                            a * from.x + (1 - a) * to.x + (b * from.dx + c * to.dx) * pull,
+                            inside(a * from.x + (1 - a) * to.x + (b * from.dx + c * to.dx) * pull + drift),
                             a * from.y + (1 - a) * to.y + (b * from.dy + c * to.dy) * pull
                         ]);
                     }
+                    points.push([to.x, to.y]);
+                    pieces.push({ from: first, to: points.length - 1, style });
                 };
+
                 let previous = { x: axis, y: 6, dx: 0, dy: 1 };
                 points.push([previous.x, previous.y]);
                 centers.forEach((center, index) => {
-                    const size = (narrow ? 2.5 : 3) + weights[index] * (narrow ? 4 : 7.5);
-                    const side = index % 2 ? -1 : 1;
-                    const knot = KNOT.map(({ x, y }) => [axis + x * size * side, center + y * size]);
-                    const slope = { dx: SLOPE.x / SLOPE_LENGTH * side, dy: SLOPE.y / SLOPE_LENGTH };
-                    connect(previous, { x: knot[0][0], y: knot[0][1], dx: -slope.dx, dy: slope.dy });
-                    points.push(...knot);
-                    if (visible([axis, center])) {
-                        OVER.forEach(([start, end]) => over.push(knot.filter((_, step) => KNOT[step].t >= start && KNOT[step].t <= end)));
-                    }
-                    const [x, y] = knot.at(-1);
-                    previous = { x, y, ...slope };
+                    const style = knotStyle(index);
+                    const before = stretchStyle(index);
+                    const after = stretchStyle(index + 1);
+                    const open = weights[index];
+                    const size = ((narrow ? 2.5 : 3) + ease(0, 1, open) * (narrow ? 3.2 : 5.6)) * style.scale;
+                    const x0 = axis + style.shift * (narrow ? 2 : 4) + (before.d + after.d) * 0.3;
+                    const turn = (narrow ? 0.6 : 1) * style.turn + (before.d - after.d) * 0.012;
+                    const room = { left: x0 - 4, right: field - 4 - x0 };
+                    const knot = knotPoints(style, center, x0, size, open, turn, room);
+                    const into = unit(knot[1][0] - knot[0][0], knot[1][1] - knot[0][1]);
+                    connect(previous, { x: knot[0][0], y: knot[0][1], ...into }, before);
+                    const first = points.length - 1;
+                    points.push(...knot.slice(1));
+                    pieces.push({ from: first, to: points.length - 1, style });
+                    if (visible([x0, center])) knotsShown.push({ from: first, to: points.length - 1, style });
+                    const out = unit(knot.at(-1)[0] - knot.at(-2)[0], knot.at(-1)[1] - knot.at(-2)[1]);
+                    previous = { x: knot.at(-1)[0], y: knot.at(-1)[1], ...out };
                 });
-                const end = { x: axis, y: height - 6, dx: 0, dy: 1 };
-                connect(previous, end);
-                points.push([end.x, end.y]);
+                connect(previous, { x: axis, y: height - 6, dx: 0, dy: 1 }, stretchStyle(centers.length));
 
-                const overPath = over.map(toPath).join('');
-                const shown = points.slice(points.findIndex(visible), points.findLastIndex(visible) + 1);
+                const shown = points.slice(Math.max(0, points.findIndex(visible)), points.findLastIndex(visible) + 1);
                 line.setAttribute('d', toPath(shown));
-                twist.setAttribute('d', yarn(shown, width));
+                let twists = '';
+                let fibres = '';
+                pieces.forEach(({ from, to, style }) => {
+                    const piece = points.slice(from, to + 1);
+                    if (!piece.some(visible)) return;
+                    twists += yarn(piece, width, style.seed);
+                    fibres += hairs(piece, style.hairs, width, style.seed);
+                });
+                twist.setAttribute('d', twists);
+                hair.setAttribute('d', fibres);
+
+                const over = [];
+                knotsShown.forEach(({ from, to, style }) => {
+                    const start = Math.max(0, from - 8);
+                    const end = Math.min(points.length, to + 9);
+                    crossings(points, start, end).forEach((at) => over.push({ points: part(points, at, width * 1.4 + 2), seed: style.seed + 5 }));
+                });
+                const overPath = over.map(({ points: part }) => toPath(part)).join('');
                 gap.setAttribute('d', overPath);
                 overLine.setAttribute('d', overPath);
-                overTwist.setAttribute('d', over.map((part) => yarn(part, width)).join(''));
-                fray.setAttribute('d', [-4, -1, 3].map((x) => `M${axis} 7q${x / 3}-6 ${x}-13M${axis} ${height - 7}q${x / 3} 6 ${x} 13`).join(''));
+                overTwist.setAttribute('d', over.map(({ points: part, seed }) => yarn(part, width, seed)).join(''));
+                fray.setAttribute('d', [[-4, 0.9], [-1, 1.2], [3, 0.8], [5, 1.05]].map(([x, f], n) =>
+                    `M${axis} 7q${(x / 3).toFixed(1)} ${(-6 * f).toFixed(1)} ${x} ${(-13 * f).toFixed(1)}M${axis} ${height - 7}q${(-x / 2.5).toFixed(1)} ${(6 * f).toFixed(1)} ${(n % 2 ? x : -x * 0.8).toFixed(1)} ${(12 * (2 - f)).toFixed(1)}`).join(''));
                 gradient.setAttribute('y1', reached);
                 gradient.setAttribute('y2', reached + 70);
-            };
+
+                if (moving) pending = requestAnimationFrame(() => draw(last));
+            }
+
+            return draw;
         }
 
         // While the timeline is pinned, scrolling moves the focus from entry to entry:
@@ -774,7 +1043,7 @@
                 const listHeight = top - GAP;
                 const shift = Math.min(24, Math.max(viewHeight - listHeight - 24, viewHeight / 2 - center));
                 list.style.transform = `translate3d(0, ${shift}px, 0)`;
-                drawThread({ centers, weights, height: listHeight, reached: center, top: -shift, bottom: viewHeight - shift });
+                drawThread({ centers, weights, height: listHeight, reached: center, top: -shift, bottom: viewHeight - shift, motion: position * step, sway: true });
             }
 
             function schedule() {
