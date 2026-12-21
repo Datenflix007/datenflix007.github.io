@@ -159,10 +159,10 @@
       "summary": "Webanwendung mit IDE und Konsole für eine Python-nachempfundene Sprache."
     },
     {
-      "path": "https://github.com/Datenflix007/zotero-webdav-GithubViaDocker",
-      "title": "Zotero x Docker x Github",
+      "path": "https://datenflix007.github.io/src/literaturevault.html",
+      "title": "LiteratureVault",
       "category": "tools",
-      "summary": "Setup zur Synchronisation von Zotero über selbst gehosteten WebDAV."
+      "summary": "Lokale Forschungsumgebung mit Zotero-Plugin, wissenschaftlicher Metasuche und WebDAV-Sync."
     },
     {
       "path": "https://datenflix007.github.io/tools/tivisualiser/",

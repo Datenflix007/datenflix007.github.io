@@ -283,11 +283,11 @@
       "summary": "Didaktischer Browser-Emulator zu Konrad Zuses Z3: Programmstreifen lesen, Speicherworte laden, Register und Gleitkommaoperationen Schritt fuer Schritt verfolgen."
     },
     {
-      "id": "github-com-datenflix007-zotero-webdav-githubviadocker",
-      "path": "https://github.com/Datenflix007/zotero-webdav-GithubViaDocker",
-      "title": "Zotero x Docker x Github",
+      "id": "datenflix007-github-io-src-literaturevault-html",
+      "path": "https://datenflix007.github.io/src/literaturevault.html",
+      "title": "LiteratureVault",
       "category": "tools",
-      "summary": "Setup zur Synchronisation von Zotero über selbst gehosteten WebDAV."
+      "summary": "Lokale Forschungsumgebung mit Zotero-Plugin, wissenschaftlicher Metasuche und WebDAV-Sync."
     },
     {
       "id": "datenflix007-github-io-tools-alltagslabor",

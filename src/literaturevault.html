@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="../media/favicon.png">
+    <title>LiteratureVault – Forschungsprojekte, Recherche und Zotero | Felix Staacke</title>
+    <meta name="description" content="LiteratureVault verbindet Forschungsprojekte, wissenschaftliche Metasuche und Zotero. Lokal, ohne Cloud-Konto, für Windows, macOS und Linux." />
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/site-shell.css">
+    <script src="../shared/site-header.js" defer></script>
+    <style>
+        .lv { --lv-teal: #2fd3d1; --lv-green: #39b866; }
+        .lv section { margin: 56px 0; }
+        .lv h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 0 0 8px; }
+        .lv .lead { color: var(--muted); max-width: 70ch; line-height: 1.6; }
+
+        .lv-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; margin-top: 32px; }
+        .lv-eyebrow { color: var(--lv-teal); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+        .lv-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 8px 0 14px; line-height: 1.05; }
+        .lv-hero h1 span { background: linear-gradient(90deg, var(--lv-teal), var(--lv-green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .lv-hero p { color: var(--muted); line-height: 1.6; font-size: 1.05rem; }
+        .lv-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+        .lv-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px; font-weight: 600; text-decoration: none; border: 1px solid var(--ring); color: var(--text); background: var(--surface); }
+        .lv-btn:hover, .lv-btn:focus-visible { border-color: var(--lv-teal); }
+        .lv-btn--primary { background: linear-gradient(90deg, #1f9e8f, #2f9a55); border-color: transparent; color: #fff; }
+        .lv-meta { margin-top: 12px; font-size: .85rem; color: var(--muted); }
+        .lv-shot { width: 100%; border-radius: 14px; border: 1px solid var(--ring); box-shadow: var(--shadow); display: block; }
+
+        .lv-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+        .lv-feature { background: var(--surface); border: 1px solid var(--ring); border-radius: var(--radius); padding: 20px; }
+        .lv-feature h3 { margin: 0 0 8px; font-size: 1.05rem; }
+        .lv-feature p { margin: 0; color: var(--muted); line-height: 1.55; font-size: .95rem; }
+        .lv-feature .lv-icon { font-size: 1.5rem; margin-bottom: 10px; }
+
+        .lv-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+        .lv-gallery figure { margin: 0; }
+        .lv-gallery img { width: 100%; border-radius: 12px; border: 1px solid var(--ring); display: block; }
+        .lv-gallery figcaption { color: var(--muted); font-size: .85rem; margin-top: 8px; }
+
+        .lv-steps { counter-reset: step; list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; }
+        .lv-steps > li { counter-increment: step; position: relative; padding: 18px 20px 18px 64px; background: var(--surface); border: 1px solid var(--ring); border-radius: var(--radius); line-height: 1.6; }
+        .lv-steps > li::before { content: counter(step); position: absolute; left: 18px; top: 16px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: rgba(47, 211, 209, .15); color: var(--lv-teal); }
+        .lv-steps h3 { margin: 0 0 4px; font-size: 1.02rem; }
+        .lv-steps p { margin: 4px 0; color: var(--muted); }
+
+        .lv-tabs { display: flex; gap: 6px; margin: 12px 0 0; flex-wrap: wrap; }
+        .lv-tabs button { font: inherit; font-size: .88rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--ring); background: transparent; color: var(--muted); cursor: pointer; }
+        .lv-tabs button[aria-selected="true"] { color: var(--text); border-color: var(--lv-teal); background: rgba(47, 211, 209, .1); }
+        .lv-code { position: relative; margin-top: 10px; }
+        .lv-code pre { margin: 0; padding: 14px 16px; padding-right: 92px; background: #070a0d; border: 1px solid var(--ring); border-radius: 10px; overflow-x: auto; font-size: .86rem; line-height: 1.5; }
+        .lv-code code { color: #d4f5ee; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+        .lv-copy { position: absolute; top: 8px; right: 8px; font: inherit; font-size: .78rem; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--ring); background: var(--surface); color: var(--muted); cursor: pointer; }
+        .lv-copy:hover { color: var(--text); }
+        .lv kbd { font-family: inherit; font-size: .85em; padding: 1px 6px; border: 1px solid var(--ring); border-radius: 6px; background: #0e1217; }
+
+        .lv-req { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 22px; }
+        .lv-req ul { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.7; }
+        .lv-note { border-left: 3px solid var(--lv-teal); padding: 12px 16px; background: rgba(47, 211, 209, .06); border-radius: 0 10px 10px 0; color: var(--muted); line-height: 1.6; margin-top: 18px; }
+
+        @media (max-width: 860px) {
+            .lv-hero, .lv-req { grid-template-columns: 1fr; }
+            .lv-features, .lv-gallery { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <div class="brand" onclick="location.href='../index.html'">
+                <div class="logo"></div><span>Felix Staacke</span></div>
+            <nav>
+                <a class="btn" href="Referenzen.html">Referenzen</a>
+                <a class="btn" href="kontakt.html">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container lv">
+
+        <section class="lv-hero" aria-labelledby="lvTitle">
+            <div>
+                <div class="lv-eyebrow">Zotero-Plugin &amp; Forschungsumgebung</div>
+                <h1 id="lvTitle">Literature<span>Vault</span></h1>
+                <p>
+                    LiteratureVault verbindet Forschungsprojekte, eine wissenschaftliche Metasuche und Zotero.
+                    Treffer aus Katalogen und Datenbanken landen mit einem Klick in der passenden Zotero-Sammlung.
+                    Aufgaben, Quellen und Anhänge bleiben auf dem eigenen Rechner bzw. im eigenen, bereits
+                    synchronisierten Cloud-Ordner.
+                </p>
+                <div class="lv-actions">
+                    <a class="lv-btn lv-btn--primary" href="../media/downloads/myliteraturevault-zotero-0.4.4.xpi" download>⬇ Zotero-Plugin herunterladen</a>
+                    <a class="lv-btn" href="https://github.com/Datenflix007/LiteratureVault" target="_blank" rel="noopener noreferrer">Auf GitHub ansehen</a>
+                </div>
+                <p class="lv-meta">Plugin-Version 0.4.4 · für Zotero 10 · Windows, macOS und Linux</p>
+            </div>
+            <img class="lv-shot" src="../media/literaturevault/uebersicht.webp" alt="LiteratureVault-Übersicht mit Metasuche, Merkliste und aktiven Forschungsprojekten" width="1600" height="1060" />
+        </section>
+
+        <section aria-labelledby="lvFeatures">
+            <h2 id="lvFeatures">Was LiteratureVault kann</h2>
+            <p class="lead">Ein lokaler Arbeitsplatz für Haus-, Abschluss- und Forschungsarbeiten, der Recherche, Projektorganisation und Literaturverwaltung zusammenbringt.</p>
+            <div class="lv-features">
+                <article class="lv-feature">
+                    <div class="lv-icon" aria-hidden="true">🔎</div>
+                    <h3>Wissenschaftliche Metasuche</h3>
+                    <p>Eine Suche über OpenAlex, Crossref, die Deutsche Nationalbibliothek, den ThULB-Jena-Katalog, K10plus/GVK, ZDB, EZB und das Deutsche Textarchiv, mit Filtern, Sortierung und nachvollziehbarem Relevanzscore.</p>
+                </article>
+                <article class="lv-feature">
+                    <div class="lv-icon" aria-hidden="true">🗂️</div>
+                    <h3>Projekte ↔ Zotero</h3>
+                    <p>Jedes Projekt erhält in Zotero eine eigene Sammlung mit den Untersammlungen „Literatur“ und „Quellen“. Treffer lassen sich direkt importieren und später umsortieren.</p>
+                </article>
+                <article class="lv-feature">
+                    <div class="lv-icon" aria-hidden="true">🔒</div>
+                    <h3>Daten bleiben lokal</h3>
+                    <p>Anhänge synchronisiert Zotero über einen lokalen WebDAV-Server in einen Ordner, den OneDrive, Nextcloud oder Dropbox ohnehin abgleichen, ohne Zotero-Speicherabo und ohne Docker.</p>
+                </article>
+            </div>
+        </section>
+
+        <section aria-labelledby="lvGallery">
+            <h2 id="lvGallery">Einblicke</h2>
+            <div class="lv-gallery">
+                <figure>
+                    <img src="../media/literaturevault/01-recherche.svg" alt="Beispielansicht der wissenschaftlichen Metasuche" loading="lazy" />
+                    <figcaption>Recherche über mehrere Quellen</figcaption>
+                </figure>
+                <figure>
+                    <img src="../media/literaturevault/02-projekt-zotero.svg" alt="Projekt-Workspace mit Zotero-Verknüpfung" loading="lazy" />
+                    <figcaption>Projekt-Workspace mit Zotero-Verknüpfung</figcaption>
+                </figure>
+                <figure>
+                    <img src="../media/literaturevault/03-ordnerstruktur.svg" alt="Projektordner und passende Zotero-Sammlung" loading="lazy" />
+                    <figcaption>Ordnerstruktur und Zotero-Sammlung</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section aria-labelledby="lvInstall">
+            <h2 id="lvInstall">Installation</h2>
+            <p class="lead">Das Plugin arbeitet mit der lokalen LiteratureVault-Anwendung zusammen. Beides ist in wenigen Minuten eingerichtet.</p>
+
+            <ol class="lv-steps">
+                <li>
+                    <h3>Repository herunterladen und starten</h3>
+                    <p>Betriebssystem wählen und den Befehl im Terminal ausführen. Beim ersten Start fragt der Quickstart nach dem synchronisierten Cloud-Ordner und legt die lokale Konfiguration <code>.env</code> an.</p>
+                    <div class="lv-tabs" role="tablist" aria-label="Betriebssystem">
+                        <button type="button" role="tab" aria-selected="true" data-os="win">Windows</button>
+                        <button type="button" role="tab" aria-selected="false" data-os="mac">macOS</button>
+                        <button type="button" role="tab" aria-selected="false" data-os="linux">Linux</button>
+                    </div>
+                    <div class="lv-code" data-os-panel="win">
+                        <pre><code>git clone https://github.com/Datenflix007/LiteratureVault.git; cd LiteratureVault; .\quickstart.bat</code></pre>
+                    </div>
+                    <div class="lv-code" data-os-panel="mac" hidden>
+                        <pre><code>git clone https://github.com/Datenflix007/LiteratureVault.git &amp;&amp; cd LiteratureVault &amp;&amp; ./quickstart.sh</code></pre>
+                    </div>
+                    <div class="lv-code" data-os-panel="linux" hidden>
+                        <pre><code>git clone https://github.com/Datenflix007/LiteratureVault.git &amp;&amp; cd LiteratureVault &amp;&amp; ./quickstart.sh</code></pre>
+                    </div>
+                    <p>Danach öffnet sich die Oberfläche unter <a href="http://localhost:8765" style="color:var(--accent)">http://localhost:8765</a>.</p>
+                </li>
+                <li>
+                    <h3>Zotero-Plugin installieren</h3>
+                    <p><a href="../media/downloads/myliteraturevault-zotero-0.4.4.xpi" download style="color:var(--accent)">Plugin herunterladen</a>, dann in Zotero <strong>Extras → Erweiterungen</strong> öffnen, über das Zahnrad <strong>„Add-on aus Datei installieren …“</strong> wählen, die <code>.xpi</code>-Datei auswählen und Zotero neu starten.</p>
+                </li>
+                <li>
+                    <h3>Datei-Synchronisation in Zotero einrichten</h3>
+                    <p>In Zotero <strong>Bearbeiten → Einstellungen → Sync → Datei-Synchronisation</strong> die Methode <strong>WebDAV</strong> wählen und eintragen:</p>
+                    <div class="lv-code">
+                        <pre><code>URL:       http://localhost:8080
+Benutzer:  zotero
+Passwort:  siehe WEBDAV_PASSWORD in der Datei .env</code></pre>
+                    </div>
+                    <p>Anschließend <strong>„Server prüfen“</strong> wählen.</p>
+                </li>
+                <li>
+                    <h3>Projekte abgleichen</h3>
+                    <p>In LiteratureVault ein Projekt anlegen und in Zotero <strong>Ansicht → MyLiteratureVault-Projekte mit Zotero synchronisieren</strong> wählen. In „Meine Bibliothek“ erscheint dann eine Sammlung mit „Literatur“ und „Quellen“.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section aria-labelledby="lvReq">
+            <h2 id="lvReq">Voraussetzungen</h2>
+            <div class="lv-req">
+                <div class="lv-feature">
+                    <h3>Benötigt</h3>
+                    <ul>
+                        <li><a href="https://www.zotero.org/download/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Zotero 10</a></li>
+                        <li>Git</li>
+                        <li>Ein <strong>lokaler</strong> Ordner, den OneDrive, Nextcloud Desktop oder Dropbox bereits synchronisiert (ein Freigabelink allein reicht nicht)</li>
+                        <li>macOS und Linux: PowerShell 7 für die Oberfläche (der Quickstart bietet die Installation an)</li>
+                    </ul>
+                </div>
+                <div class="lv-feature">
+                    <h3>Nicht mehr nötig</h3>
+                    <ul>
+                        <li>Docker Desktop: der WebDAV-Server ist jetzt <a href="https://rclone.org/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">rclone</a> und wird automatisch eingerichtet</li>
+                        <li>Ein kostenpflichtiger Zotero-Speicherplan für Anhänge</li>
+                        <li>Ein Server im Internet: alles läuft auf dem eigenen Rechner</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="lv-note">
+                Datenschutz: Der lokale Server ist nur von diesem Rechner aus erreichbar und beantwortet nur Anfragen der
+                eigenen Oberfläche. Anhänge und Forschungsdaten werden weder in GitHub noch in Git LFS gespeichert.
+            </p>
+        </section>
+
+    </main>
+
+    <br /><br /><br />
+    <footer>
+        <div class="container">© 2026 Felix Staacke </div>
+    </footer>
+    <script>
+        (function () {
+            const tabs = document.querySelectorAll('.lv-tabs [data-os]');
+            const panels = document.querySelectorAll('[data-os-panel]');
+            function select(os) {
+                tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.os === os)));
+                panels.forEach((panel) => { panel.hidden = panel.dataset.osPanel !== os; });
+            }
+            tabs.forEach((tab) => tab.addEventListener('click', () => select(tab.dataset.os)));
+            const platform = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase();
+            if (platform.includes('mac')) select('mac');
+            else if (platform.includes('linux')) select('linux');
+
+            document.querySelectorAll('.lv-code').forEach((block) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'lv-copy';
+                button.textContent = 'Kopieren';
+                button.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(block.querySelector('code').textContent);
+                        button.textContent = 'Kopiert ✓';
+                    } catch (error) {
+                        button.textContent = 'Bitte markieren';
+                    }
+                    setTimeout(() => { button.textContent = 'Kopieren'; }, 1800);
+                });
+                block.append(button);
+            });
+        })();
+    </script>
+    <script src="../feedback-widget.js" defer></script>
+</body>
+
+</html>
