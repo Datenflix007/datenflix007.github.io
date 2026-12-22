@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "nodes": [
     {
       "id": "datenflix007-github-io-guides-informatikgeschichte-a0-compiler",
@@ -8,6 +8,13 @@
       "title": "A-0 Compiler Emulator",
       "category": "tools",
       "summary": "Didaktischer Browser-Emulator zum A-0 System Compiler: erst Compilerwerkzeug bauen, dann Abstraktionsebene fuer spaetere Hochsprachen nachvollziehen."
+    },
+    {
+      "id": "datenflix007-github-io-tools-stammbaum",
+      "path": "https://datenflix007.github.io/tools/Stammbaum/",
+      "title": "Ahnenforschung",
+      "category": "tools",
+      "summary": "Ahnenforschung im Browser: eigene Stammbaum-Datei öffnen, Vorfahren, Fotos, Quellen und offene Fragen ergänzen, wieder speichern. Ohne Konto, mit GEDCOM-Import und -Export."
     },
     {
       "id": "datenflix007-github-io-tools-algodatcourse",
