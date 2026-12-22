@@ -50,7 +50,7 @@
     "timeline": {
       "heading": "Zeitleiste",
       "highlights": "Highlights",
-      "familyHistory": { "description": "Ein Werkzeug für die eigene Ahnenforschung: Stammbaum als Datei öffnen, Personen, Fotos, Dokumente und Quellen ergänzen und beim nächsten Mal dort weitermachen. Fünf Darstellungen vom Fächer bis zur Zeitleiste zeigen die Familie, und aus den Lücken entstehen Vorschläge für Forschungsfragen. Die Daten bleiben auf dem eigenen Gerät." },
+      "familyHistory": { "description": "Ein Werkzeug für die eigene Ahnenforschung: Stammbaum als Datei öffnen, Personen, Fotos, Dokumente und Quellen ergänzen und beim nächsten Mal dort weitermachen. Zehn Darstellungen vom Fächer bis zur Zeitleiste zeigen die Familie, und aus den Lücken entstehen Vorschläge für Forschungsfragen. Die Daten bleiben auf dem eigenen Gerät." },
       "chronoGlobe": { "description": "Ein interaktiver Globus mit Zeitleiste für den Geschichtsunterricht, hervorgegangen aus dem digitalen Tafelbild „Rom und China“. Reiche, Handelswege und Völkerwanderung lassen sich frei erkunden, als Tafelbild zeigen oder in einer Live-Session mit der ganzen Klasse erleben." },
       "desktopSim": { "description": "Eine interaktive Desktop- und Betriebssystem-Simulation mit Terminal, Editor, IDE, Git-Lernumgebung, SQL-Studio, Programmierübungen und Diagrammwerkstatt." },
       "literatureVault": { "description": "Ein lokaler Arbeitsplatz für Forschungsarbeiten mit eigenem Zotero-Plugin: wissenschaftliche Metasuche über Kataloge und Datenbanken, Forschungsprojekte mit Aufgaben und Zeitlinie sowie der direkte Import von Treffern in passende Zotero-Sammlungen. Anhänge bleiben im eigenen, synchronisierten Cloud-Ordner." },
