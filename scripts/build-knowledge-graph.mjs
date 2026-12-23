@@ -147,7 +147,7 @@ async function collectionNodes(repositories, hidden) {
 
 // Publications, talks and teaching concepts are the entries with an id in these sections.
 function referenceNodes(html) {
-    const sections = html.split(/<section\b/).filter((section) => /<h2>(Publikationen|Konferenzbeiträge|Lehrkonzepte)<\/h2>/.test(section));
+    const sections = html.split(/<section\b/).filter((section) => /<h2>(Publikationen|Publizierte Studienleistungen[^<]*|Konferenzbeiträge|Lehrkonzepte)<\/h2>/.test(section));
     return sections.flatMap((section) => [...section.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<li id="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)].map(([, id, body]) => {
         const text = plain(body.replace(/<small[\s\S]*?<\/small>/g, '')).replace(/^\(nicht peer reviewed\) /, '');
         const title = text.match(/^Staacke, Felix: (.+?[?!]|.+?)(?:\. | – |, in: |(?<=[?!]) )/)?.[1]
