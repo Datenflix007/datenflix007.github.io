@@ -324,8 +324,9 @@ html body.home {
 }
 
 .story__doi {
-    display: inline-block;
-    padding: 9px 0 0;
+    display: block;
+    width: fit-content;
+    margin-top: 12px;
     color: var(--accent);
     font-size: .92rem;
     text-underline-offset: 3px;
