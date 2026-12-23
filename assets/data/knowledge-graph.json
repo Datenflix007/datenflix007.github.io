@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "nodes": [
     {
       "id": "datenflix007-github-io-guides-informatikgeschichte-a0-compiler",
@@ -421,6 +421,13 @@
       "title": "just Guide",
       "category": "guides",
       "summary": ""
+    },
+    {
+      "id": "datenflix007-github-io-guides-nlp-nlp-guide-html",
+      "path": "https://datenflix007.github.io/guides/nlp/nlp-guide.html",
+      "title": "NLP-Guide: Tokenisierung, Stoppwörter, Stemming, Lemmatisierung",
+      "category": "guides",
+      "summary": "Interaktiver Guide zu Natural Language Processing mit editierbaren Python-Zellen im Browser: Tokenisierung, Stoppwörter, Stemming, Lemmatisierung und Anwendungen in IR, ML, LLMs und Digital Humanities."
     },
     {
       "id": "datenflix007-github-io-guides-pake-pake-html",
