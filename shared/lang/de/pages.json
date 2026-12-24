@@ -50,6 +50,7 @@
     "timeline": {
       "heading": "Zeitleiste",
       "highlights": "Highlights",
+      "tackSim": { "description": "Ein kleines privates Projekt: ein Strategiespiel rund um kleine und große Einsatzlagen im Browser. Vom Verkehrsunfall bis zum Metal-Festival richtest du Stellen ein, führst Kräfte und zoomst vom Überblick über die Einsatzabschnitte bis zum einzelnen Patienten. Allein oder gemeinsam im Mehrspieler." },
       "familyHistory": { "description": "Ein Werkzeug für die eigene Ahnenforschung: Stammbaum als Datei öffnen, Personen, Fotos, Biographien und Quellen ergänzen und beim nächsten Mal dort weitermachen. Zehn Darstellungen vom Fächer bis zur Zeitleiste zeigen die Familie, und aus den Lücken entstehen Vorschläge für Forschungsfragen. Die Daten bleiben auf dem eigenen Gerät." },
       "chronoGlobe": { "description": "Ein interaktiver Globus mit Zeitleiste für den Geschichtsunterricht, hervorgegangen aus dem digitalen Tafelbild „Rom und China“. Reiche, Handelswege und Völkerwanderung lassen sich frei erkunden, als Tafelbild zeigen oder in einer Live-Session mit der ganzen Klasse erleben." },
       "desktopSim": { "description": "Eine interaktive Desktop- und Betriebssystem-Simulation mit Terminal, Editor, IDE, Git-Lernumgebung, SQL-Studio, Programmierübungen und Diagrammwerkstatt." },
