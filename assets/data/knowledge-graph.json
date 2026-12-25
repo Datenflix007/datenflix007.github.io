@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "nodes": [
     {
       "id": "datenflix007-github-io-guides-informatikgeschichte-a0-compiler",
@@ -358,6 +358,13 @@
       "title": "SachsenspiegelLab",
       "category": "projects",
       "summary": "Der Sachsenspiegel Artikel für Artikel: Originaltext, Übertragung ins heutige Deutsch, eigene Annotationen und die Dresdner Bilderhandschrift (SLUB) im IIIF-Viewer."
+    },
+    {
+      "id": "datenflix007-github-io-tacksim",
+      "path": "https://datenflix007.github.io/TackSim/",
+      "title": "TackSim",
+      "category": "projects",
+      "summary": "TackSim: Strategiespiel rund um kleine und große Einsatzlagen"
     },
     {
       "id": "datenflix007-github-io-guides-geschichtsstudium-html",
