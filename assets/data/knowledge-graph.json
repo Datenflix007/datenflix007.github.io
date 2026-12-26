@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "nodes": [
     {
       "id": "datenflix007-github-io-guides-informatikgeschichte-a0-compiler",
@@ -498,6 +498,13 @@
       "title": "Der Jenaer Wald und wir",
       "category": "worksheets",
       "summary": "Ein digitales Arbeitsblatt fuer einen Workshop zur Geschichte des Jenaer Waldes."
+    },
+    {
+      "id": "datenflix007-github-io-digital-worksheets-historicalfinder",
+      "path": "https://datenflix007.github.io/digital-worksheets/HistoricalFinder/",
+      "title": "Historical-Finder",
+      "category": "worksheets",
+      "summary": "1000 historische Persönlichkeiten per Wischen entdecken – auf Deutsch, Englisch, Französisch und Spanisch."
     },
     {
       "id": "datenflix007-github-io-digital-worksheets-jena-historicalmap",
