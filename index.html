@@ -1043,9 +1043,14 @@
                 dialog.showModal();
             });
             dialog.addEventListener('click', (event) => {
-                if (event.target === dialog || event.target.closest('.video-dialog__close')) dialog.close();
+                if (event.target !== dialog && !event.target.closest('.video-dialog__close')) return;
+                frame.replaceChildren();
+                dialog.close();
             });
-            dialog.addEventListener('close', () => frame.replaceChildren());
+            // Escape: the event arrives a little later, so leave a video alone that was opened in the meantime.
+            dialog.addEventListener('close', () => {
+                if (!dialog.open) frame.replaceChildren();
+            });
         })();
 
         // While the timeline is pinned, scrolling moves the focus from entry to entry:
