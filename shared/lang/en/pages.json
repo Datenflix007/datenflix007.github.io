@@ -50,6 +50,7 @@
     "timeline": {
       "heading": "Timeline",
       "highlights": "Highlights",
+      "historicalFinder": { "description": "Hundreds of historical figures to swipe through: each card shows a portrait, dates, a short profile and sometimes a quote. Swipe right to open the Wikipedia article, left to meet the next person. Created as the final project for CS50 SQL and available in German, English, French and Spanish." },
       "tackSim": { "description": "A small private project: a browser strategy game about emergency incidents large and small. From a road accident to a metal festival, you set up stations, lead your units and zoom from an overview of the operational sections right down to the individual patient. Play alone or together in multiplayer. The interface is in German." },
       "familyHistory": { "description": "A tool for researching your own family history: open your family tree as a file, add people, photos, biographies and sources, and pick up where you left off next time. Ten views from fan chart to timeline show the family, and gaps in the tree turn into suggested research questions. The data stays on your own device. The interface is in German." },
       "chronoGlobe": { "description": "An interactive globe with a timeline for history lessons, which grew out of the digital board “Rome and China”. Empires, trade routes and migrations can be explored freely, shown as a lesson board or experienced in a live session with the whole class." },
