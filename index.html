@@ -164,15 +164,31 @@
                         <!-- Neuer Eintrag: einen <article class="story">-Block kopieren und oben einfügen (neueste zuerst).
                              Mit data-highlight="Nummer" erscheint er zusätzlich oben in der Highlight-Bühne.
                              Mit data-trailer="media/trailer/name" läuft dort statt des Bildes das Video name.mp4 (Startbild: name.webp).
+                             Mit data-video="YouTube-ID" an einem Link öffnet sich das Video auf der Seite (YouTube lädt erst beim Klick).
                              Texte für data-i18n stehen in shared/lang/<sprache>/pages.json; ohne data-i18n gilt der Text von hier. -->
                         <article class="story">
                             <img class="story__image" src="media/projekte/historicalfinder.webp" alt="Historical-Finder: Kartenstapel mit einem Porträt von Goethe, das nach rechts gewischt wird" loading="lazy" decoding="async">
+                            <a class="story__play" href="https://youtu.be/9WyFucCp4y4" data-video="9WyFucCp4y4" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
                             <div class="story__text">
                                 <h3>Historical-Finder</h3>
                                 <p class="story__date">26.12.2026</p>
                                 <p class="story__description" data-i18n="pages.home.timeline.historicalFinder.description">Hunderte historische Persönlichkeiten zum Wischen: Jede Karte zeigt Porträt, Lebensdaten, Steckbrief und teils ein Zitat. Nach rechts öffnet sich der Wikipedia-Artikel, nach links kommt die nächste Person. Entstanden als Abschlussprojekt zu CS50 SQL, verfügbar auf Deutsch, Englisch, Französisch und Spanisch.</p>
                                 <p class="story__links">
                                 <a class="story__go" href="https://datenflix007.github.io/digital-worksheets/HistoricalFinder/" target="_blank" rel="noopener noreferrer" data-i18n="common.links.open">Projekt öffnen</a>
+                                <a class="story__go" href="https://youtu.be/9WyFucCp4y4" data-video="9WyFucCp4y4" target="_blank" rel="noopener noreferrer" data-i18n="common.links.video">Video ansehen</a>
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="story">
+                            <img class="story__image" src="media/projekte/sshole.webp" alt="SSHole: Der gespeicherte Wert * und der Fehlerwert * gelten als gleich, der Zugang wird gewährt" loading="lazy" decoding="async">
+                            <a class="story__play" href="https://youtu.be/dCcO0p1Tpo0" data-video="dCcO0p1Tpo0" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"></a>
+                            <div class="story__text">
+                                <h3>SSHole</h3>
+                                <p class="story__date">25.12.2026</p>
+                                <p class="story__description" data-i18n="pages.home.timeline.sshole.description">SSHole (CVE-2026-123158) ist eine OpenSSH-Lücke vom November 2026: Weil ein Fehlerwert als gültiges Ergebnis durchging, ließ sich die Anmeldung umgehen. Das Video erklärt in knapp zehn Minuten, wie es dazu kam. Entstanden als Abschlussprojekt zu CS50 Cybersecurity, auf Englisch.</p>
+                                <p class="story__links">
+                                <a class="story__go" href="https://youtu.be/dCcO0p1Tpo0" data-video="dCcO0p1Tpo0" target="_blank" rel="noopener noreferrer" data-i18n="common.links.video">Video ansehen</a>
                                 </p>
                             </div>
                         </article>
@@ -379,6 +395,11 @@
         </section>
 
     </main>
+
+    <dialog class="video-dialog" id="videoDialog">
+        <button type="button" class="video-dialog__close" aria-label="Schließen" data-i18n-aria-label="common.links.closeVideo">&#215;</button>
+        <div class="video-dialog__frame"></div>
+    </dialog>
 
     <footer>
         <div class="container">© 2025 Felix Staacke</div>
@@ -1001,6 +1022,31 @@
 
             return draw;
         }
+
+        // Links with data-video open a player on this page. YouTube is only contacted after the click;
+        // without JavaScript, or with Ctrl/middle click, the link leads to YouTube as usual.
+        (function initVideos() {
+            const dialog = document.getElementById('videoDialog');
+            const frame = dialog?.querySelector('.video-dialog__frame');
+            if (!dialog?.showModal) return;
+            document.addEventListener('click', (event) => {
+                const link = event.target.closest('a[data-video]');
+                if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+                event.preventDefault();
+                const player = document.createElement('iframe');
+                player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&rel=0`;
+                player.title = link.closest('.story, .showcase__slide')?.querySelector('h3')?.textContent || 'Video';
+                player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+                player.allowFullscreen = true;
+                player.referrerPolicy = 'strict-origin-when-cross-origin';
+                frame.replaceChildren(player);
+                dialog.showModal();
+            });
+            dialog.addEventListener('click', (event) => {
+                if (event.target === dialog || event.target.closest('.video-dialog__close')) dialog.close();
+            });
+            dialog.addEventListener('close', () => frame.replaceChildren());
+        })();
 
         // While the timeline is pinned, scrolling moves the focus from entry to entry:
         // the current one unfolds, its neighbours fold back into compact rows.
